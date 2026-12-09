@@ -1,10 +1,11 @@
 # Lalitha Event Decors — GST Invoice
 
-A single-page billing app for Lalitha Event Decors. Fill in the customer, work, items, GST and advance; the invoice updates live in the original carbon-bill layout and downloads as an A4 PDF.
+A single-page billing app for Lalitha Event Decors.
 
-- Every printed label, column and business detail is editable
-- 12 themes: Classic Carbon, Watercolour Blooms, Marigold Toran, Temple Gold, Silk Drapes, Botanical Line Art, Royal Mandala, Banana Leaf & Kolam, Balloons & Bunting, Fairy Lights, Haldi Paisley, Clean Corporate
-- CGST + SGST / IGST / no GST, round-off, amount in words (lakh/crore)
-- Saved bills, bill register (CSV) and JSON backup — stored in the browser
+- **Home**: animated dashboard — billed, GST, advance and balance due by period, 12-month chart, collection ring, upcoming events, recent bills, top kinds of work
+- **Bills**: search by customer name, mobile, GST number, invoice number or work; filter by event/bill date and paid/due
+- **New bill**: bill entry with live invoice preview and PDF download; draw or upload a digital signature
+- **Design**: business details, 17 themes (incl. Retro Fest Poster, Red Burst, Cubist Collage, Geometric Mosaic, Banknote Engraved), watermark and drag-and-drop layout
+- **Settings**: bill numbering, new-bill defaults, digital signature, dashboard, PDF quality, backup/restore
 
-To use it, open `index.html` in a browser, or enable GitHub Pages (Settings → Pages → main branch).
+Open `index.html` in a browser, or enable GitHub Pages (Settings → Pages → main branch). Bills are kept in the browser — download a backup from Settings now and then.
