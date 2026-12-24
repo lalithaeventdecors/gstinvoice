@@ -48,6 +48,28 @@ body[data-page=bill] .eo{display:flex}
 .vt{border:1px solid var(--bd);border-radius:10px;overflow:hidden;gap:0}
 .vt button{min-height:40px;padding:0 14px;border:0;background:var(--fld);font-size:14px;cursor:pointer}
 body[data-v=edit] .vt [data-v=edit],body[data-v=prev] .vt [data-v=prev]{background:var(--red);color:#fff}
+.acct{min-height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 12px 0 4px;border-radius:999px;border:1px solid var(--bd);background:var(--fld);font-size:13.5px;font-weight:500;cursor:pointer;transition:border-color .2s,transform .2s}
+.acct:hover{border-color:var(--red);transform:translateY(-1px)}
+.acct .ai{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;background:linear-gradient(135deg,#c10a12,#e0301a)}
+.acct.out{padding:0 14px}
+#gate{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#8f0008,#c10a12 50%,#e0301a);overflow:hidden}
+#gate[hidden]{display:none}
+#gate .blob{position:absolute}
+.gbox{position:relative;z-index:1;background:var(--panel);color:var(--ink);border-radius:24px;padding:clamp(24px,5vw,40px);max-width:420px;width:100%;text-align:center;box-shadow:0 30px 70px rgba(60,0,0,.4);animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+.gbox .glogo{display:inline-block;background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+.gbox .glogo img{height:62px;display:block}
+.gbox h1{font-size:26px;margin:0 0 6px}
+.gbox p{color:var(--mut);margin:0 0 22px;font-size:15px}
+.gbtn{width:100%;min-height:52px;border-radius:14px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:600 16px 'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.gbtn:hover{box-shadow:0 6px 18px rgba(0,0,0,.15);transform:translateY(-1px)}
+.gbtn svg{width:22px;height:22px}
+.glink{margin-top:14px;border:0;background:none;color:var(--mut);font-size:14px;text-decoration:underline;cursor:pointer;min-height:40px}
+.gsm{font-size:12.5px!important;margin:14px 0 0!important}
+.steps{margin:0 0 12px;padding-left:20px;font-size:14px}.steps li{margin:5px 0}
+.steps code,.sc code{background:var(--soft);border:1px solid var(--bd);border-radius:6px;padding:0 5px;font-size:13px;overflow-wrap:anywhere}
+pre.rules{background:var(--soft);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:12.5px;overflow-x:auto;margin:0 0 12px}
+.syn{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px}
+.syn .ai{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;background:linear-gradient(135deg,#1f8a4c,#5fd394);flex:none}
 .page{display:none}
 body[data-page=home] #pg-home,body[data-page=bills] #pg-bills,body[data-page=settings] #pg-settings{display:block}
 body[data-page=bill] #pg-work,body[data-page=design] #pg-work{display:grid}
@@ -67,6 +89,7 @@ body[data-page=bill] #pg-work,body[data-page=design] #pg-work{display:grid}
     <a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Settings</a>
   </nav>
   <span class="st" id="st"><i></i><span>Saving in this browser</span></span>
+  <button class="acct" id="acct" hidden></button>
   <div class="vt" role="group" aria-label="View"><button data-v="edit">Edit</button><button data-v="prev">Invoice</button></div>
   <div class="eo"><button class="btn" id="bSave">Save</button><button class="btn p" id="bPdf">Download PDF</button></div>
 </header>
@@ -251,6 +274,7 @@ table.bt2{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 <div class="wrap">
   <div class="ph" style="margin-top:0"><h2>Settings</h2><span class="st" id="st2"></span></div>
   <div class="sg2">
+    <section class="sc rise wide" id="syncCard"></section>
     <section class="sc rise"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></i>Bill numbering</h3><p>How new bill numbers are made.</p>
       <div class="g2"><label class="f">Prefix<input data-k="biz.set.prefix" placeholder="e.g. LED/26-27/"></label><label class="f">Start counting from<input data-k="biz.set.start" inputmode="numeric"></label></div>
       <div class="prev">Next new bill will be <b id="nxt"></b></div>
@@ -544,6 +568,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,0);background:#2a1d17;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:60;max-width:90vw;transition:opacity .3s,transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.hide{opacity:0;transform:translate(-50%,12px)}
 </style>
+<div id="gate" hidden><i class="blob b1"></i><i class="blob b2"></i><div class="gbox"><div class="glogo"><img id="gLogo" alt="Lalitha Event Decors"></div><h1>Lalitha Billing</h1><p>Sign in to keep your bills, settings and designs the same on every phone and computer.</p><button class="gbtn" id="gIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button><button class="glink" id="gSkip">Use without signing in (this device only)</button><p class="gsm" id="gMsg"></p></div></div>
 <div id="ov"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8a4c"/><stop offset="1" stop-color="#5fd394"/></linearGradient></defs></svg>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -770,7 +795,7 @@ function renderHand(){$$('#hand button').forEach(b=>b.setAttribute('aria-pressed
 function renderColors(){const t=thOf(S.inv.theme),c=S.inv.colors||{};$$('[data-c]').forEach(el=>{const d={acc:t.acc,line:t.line,paper:t.ph,val:t.val}[el.dataset.c];el.value=c[el.dataset.c]||d})}
 function renderCusts(){const m=new Map();INVS.forEach(x=>{const n=(x.client&&x.client.name||'').trim();if(n&&!m.has(n))m.set(n,x.client)});$('#custs').innerHTML=[...m.keys()].slice(0,200).map(n=>`<option value="${esc(n)}">`).join('')}
 function renderSum(){const C=calc(),v=S.inv,r=num(v.rate);$('#sum').innerHTML=`<div><span>Sub total</span><span>₹ ${fmt(C.sub)}</span></div>${v.tax!=='none'?`<div><span>GST ${pct(r)}</span><span>₹ ${fmt(C.t1+C.t2)}</span></div>`:''}${Math.abs(C.ro)>=.005?`<div><span>Round off</span><span>${fmt(C.ro)}</span></div>`:''}<div><b>Grand total</b><b>₹ ${fmt(C.grand)}</b></div><div><span>Balance due</span><span>₹ ${fmt(C.bal)}</span></div>`;$('#wordsIn').placeholder=inWords(C.grand)}
-function renderSettings(){const st=$('#setTheme');if(!st.options.length)st.innerHTML=TH.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');$$('#pg-settings [data-k]').forEach(el=>{if(el===document.activeElement)return;const v=getP(el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});if(!st.options.length)st.innerHTML=TH.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');st.value=S.biz.set.theme;$('#nxt').textContent=nextNo(true);
+function renderSettings(){renderSync();const st=$('#setTheme');if(!st.options.length)st.innerHTML=TH.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');$$('#pg-settings [data-k]').forEach(el=>{if(el===document.activeElement)return;const v=getP(el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});if(!st.options.length)st.innerHTML=TH.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');st.value=S.biz.set.theme;$('#nxt').textContent=nextNo(true);
  $('#dataLine').textContent=`${INVS.length} saved bill${INVS.length===1?'':'s'}. ${REMOTE?'Stored in your Claude account, so they show on your other devices too.':'Stored in this browser only. Download a backup now and then.'}`;
  document.body.classList.toggle('nomo',!S.biz.set.motion)}
 
@@ -784,7 +809,7 @@ function renderThemes(){$('#thg').innerHTML=TH.map((t,i)=>`<button class="tc" da
 
 /* changes */
 let bizT=0,drT=0;
-function changed(scope){if(scope==='biz'){clearTimeout(bizT);bizT=setTimeout(saveBiz,700)}else{dirty=true;clearTimeout(drT);drT=setTimeout(()=>ls.set('lb.draft',S.inv),400);$('#note').textContent=''}render()}
+function changed(scope){if(scope==='biz'){bizPending=true;clearTimeout(bizT);bizT=setTimeout(saveBiz,700)}else{dirty=true;clearTimeout(drT);drT=setTimeout(()=>ls.set('lb.draft',S.inv),400);$('#note').textContent=''}render()}
 document.addEventListener('input',e=>{const el=e.target;
  if(el.dataset.k){let v=el.type==='checkbox'?el.checked:el.value;if(el.type==='range')v=+v;setP(el.dataset.k,v);const k=el.dataset.k;if(k==='biz.presets')renderChips();if(k.startsWith('biz.set.'))renderSettings();changed(k.split('.')[0]);return}
  if(el.dataset.f){const row=el.closest('.item'),i=+row.dataset.i,it=S.inv.items[i];it[el.dataset.f]=el.value;if(el.dataset.f!=='amt'&&el.dataset.f!=='p'){const a=row.querySelector('[data-f=amt]');const auto=num(it.rate)>0;a.readOnly=auto;if(auto)a.value=itemAmt(it);else if(el.dataset.f==='rate')a.value=it.amt}changed('inv');return}
@@ -895,28 +920,82 @@ function ask(msg,yes='Yes',no='Cancel'){return new Promise(r=>{const o=$('#ov');
 let tT=0;function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast hide';t.setAttribute('role','status');document.body.appendChild(t);void t.offsetWidth}t.textContent=m;t.classList.remove('hide');clearTimeout(tT);tT=setTimeout(()=>t.classList.add('hide'),2800)}
 
 /* ---------- storage: Claude account when available, else this browser ---------- */
-let DB=null,UID=null,REMOTE=false;
-const pDoc=()=>DB.collection('data/users/'+UID).doc('profile');
-const iCol=()=>DB.collection('data/users/'+UID+'/lists/invoices');
-function setStatus(cloud){[$('#st'),$('#st2')].forEach(s=>{s.classList.add('st');s.classList.toggle('ok',cloud);s.innerHTML=`<i></i><span>${cloud?'Saved to your Claude account':'Saving in this browser'}</span>`})}
-async function saveBiz(){ls.set('lb.biz',S.biz);if(REMOTE)try{await pDoc().set({biz:clone(S.biz)})}catch(e){toast('Could not reach your account; kept in this browser')}}
+let DB=null,UID=null,REMOTE=false,MODE='local',FS=null,AUTH=null,USER=null,UNSUB=[],bizPending=false;
+const pDoc=()=>MODE==='fb'?FS.collection('users').doc(UID):DB.collection('data/users/'+UID).doc('profile');
+const iCol=()=>MODE==='fb'?FS.collection('users').doc(UID).collection('invoices'):DB.collection('data/users/'+UID+'/lists/invoices');
+function setStatus(cloud){const t=!cloud?'Saving in this browser':MODE==='fb'?'Synced with Google':'Synced to your Claude account';[$('#st'),$('#st2')].forEach(s=>{s.classList.add('st');s.classList.toggle('ok',cloud);s.innerHTML=`<i></i><span>${t}</span>`});renderAcct();if(PAGE==='settings')renderSync()}
+async function saveBiz(){ls.set('lb.biz',S.biz);if(REMOTE)try{await pDoc().set({biz:clone(S.biz)})}catch(e){toast('Could not reach your account; kept in this browser')}bizPending=false}
 const recOf=v=>({...clone(v),total:calc(v).grand,savedAt:Date.now()});
 async function saveInv(){const rec=recOf(S.inv);const i=INVS.findIndex(x=>x.id===rec.id);if(i>=0)INVS[i]=rec;else INVS.unshift(rec);ls.set('lb.invs',INVS);dirty=false;ls.set('lb.draft',S.inv);renderCusts();$('#billH').textContent='Bill '+(rec.no||'');
  if(REMOTE){try{await iCol().doc(rec.id).set({inv:rec})}catch(e){toast('Saved in this browser only');return}}toast(`Bill ${rec.no||''} saved`)}
 async function delInv(id){INVS=INVS.filter(x=>x.id!==id);ls.set('lb.invs',INVS);if(REMOTE)try{await iCol().doc(id).delete()}catch(e){}refresh()}
+async function connected(){let to;const timer=new Promise((_,rj)=>to=setTimeout(()=>rj(new Error('timeout')),12000));
+ const [ps,is]=await Promise.race([Promise.all([pDoc().get(),iCol().get()]),timer]);clearTimeout(to);
+ REMOTE=true;setStatus(true);
+ if(ps.exists){S.biz=mergeBiz(clone(ps.data().biz||{}));ls.set('lb.biz',S.biz)}else if(!(ps.metadata&&ps.metadata.fromCache))saveBiz();
+ const remote=is.docs.map(s=>clone(s.data().inv||{})).filter(x=>x.id),ids=new Set(remote.map(x=>x.id));
+ const localOnly=INVS.filter(x=>!ids.has(x.id));for(const x of localOnly){try{await iCol().doc(x.id).set({inv:x})}catch(e){}}
+ if(localOnly.length&&MODE==='fb')toast(`${localOnly.length} bill${localOnly.length===1?'':'s'} from this device added to your account`);
+ INVS=[...remote,...localOnly].sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));ls.set('lb.invs',INVS);
+ PER=S.biz.set.period||PER;fill();refresh();live()}
+const typing=()=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)};
+function live(){UNSUB.forEach(f=>{try{f()}catch(e){}});UNSUB=[];
+ try{const u=iCol().onSnapshot(s=>{if(s.metadata&&s.metadata.hasPendingWrites)return;const L=s.docs.map(d=>clone(d.data().inv||{})).filter(x=>x.id).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
+  if(JSON.stringify(L)===JSON.stringify(INVS))return;INVS=L;ls.set('lb.invs',INVS);renderCusts();
+  const cur=INVS.find(x=>x.id===S.inv.id);if(cur&&!dirty&&!typing()){const n=normInv(clone(cur));if(JSON.stringify(n)!==JSON.stringify(S.inv)){S.inv=n;fill();render()}}
+  if(PAGE==='home'||PAGE==='bills'||PAGE==='settings')refresh()},()=>{});if(typeof u==='function')UNSUB.push(u)}catch(e){}
+ try{const u=pDoc().onSnapshot(s=>{if(!s.exists||(s.metadata&&s.metadata.hasPendingWrites)||bizPending)return;const nb=s.data().biz||{};if(JSON.stringify(mergeBiz(clone(nb)))===JSON.stringify(S.biz))return;
+  S.biz=mergeBiz(clone(nb));ls.set('lb.biz',S.biz);if(!typing())fill();render();if(PAGE!=='bill'&&PAGE!=='design')refresh()},()=>{});if(typeof u==='function')UNSUB.push(u)}catch(e){}}
 async function initRemote(){
  const cl=window.claude;if(!cl||!cl.use)return;
- try{const [d,u]=await Promise.all([cl.use('db'),cl.use('user')]);if(!d||!u)return;UID=await u.id();if(!UID)return;DB=d;
-  let to;const timer=new Promise((_,rj)=>to=setTimeout(()=>rj(new Error('timeout')),10000));
-  const [ps,is]=await Promise.race([Promise.all([pDoc().get(),iCol().get()]),timer]);clearTimeout(to);
-  REMOTE=true;setStatus(true);
-  if(ps.exists){S.biz=mergeBiz(clone(ps.data().biz||{}));ls.set('lb.biz',S.biz)}else if(!(ps.metadata&&ps.metadata.fromCache))saveBiz();
-  const remote=is.docs.map(s=>clone(s.data().inv||{})).filter(x=>x.id),ids=new Set(remote.map(x=>x.id));
-  const localOnly=INVS.filter(x=>!ids.has(x.id));for(const x of localOnly){try{await iCol().doc(x.id).set({inv:x})}catch(e){}}
-  INVS=[...remote,...localOnly].sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));ls.set('lb.invs',INVS);
-  PER=S.biz.set.period||PER;fill();refresh();
- }catch(e){REMOTE=false;setStatus(false)}
+ try{const [d,u]=await Promise.all([cl.use('db'),cl.use('user')]);if(!d||!u)return;UID=await u.id();if(!UID)return;DB=d;MODE='claude';await connected()}catch(e){REMOTE=false;setStatus(false)}
 }
+
+/* ---------- Google sign-in (Firebase) for the website version ---------- */
+/* Paste the firebaseConfig object from your Firebase project here so every device gets Google sign-in automatically: */
+const FIREBASE_CONFIG=null;
+const FBV='10.12.2',FBJS=['app','auth','firestore'].map(n=>`https://www.gstatic.com/firebasejs/${FBV}/firebase-${n}-compat.js`);
+const fbCfg=()=>FIREBASE_CONFIG||ls.get('lb.fb');
+function parseCfg(t){const o={};['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'].forEach(k=>{const m=new RegExp(k+`["']?\\s*:\\s*["']([^"']+)["']`).exec(t||'');if(m)o[k]=m[1]});return o.apiKey&&o.projectId&&o.authDomain&&o.appId?o:null}
+const authMsg=e=>e&&e.code==='auth/unauthorized-domain'?`This website (${location.hostname}) is not allowed yet. In Firebase, add it under Authentication → Settings → Authorized domains.`:e&&e.code==='auth/network-request-failed'?'No internet connection. Try again when you are online.':'Sign-in did not finish: '+((e&&(e.message||e.code))||'unknown error');
+function showGate(m){$('#gLogo').src=logoSrc()||LOGO;$('#gMsg').textContent=m||'';$('#gate').hidden=false}
+function hideGate(){$('#gate').hidden=true}
+async function initFirebase(){const cfg=fbCfg();if(!cfg||INCLAUDE)return;
+ try{for(const s of FBJS)await loadJs(s);if(!firebase.apps.length)firebase.initializeApp(cfg);AUTH=firebase.auth();FS=firebase.firestore();try{await FS.enablePersistence({synchronizeTabs:true})}catch(e){}
+  try{await AUTH.getRedirectResult()}catch(e){showGate(authMsg(e))}
+  AUTH.onAuthStateChanged(async u=>{USER=u;if(u){UID=u.uid;MODE='fb';ls.set('lb.skip',0);hideGate();try{await connected()}catch(e){setStatus(false);toast('Could not reach your account. Working offline for now.')}}else{UNSUB.forEach(f=>{try{f()}catch(e){}});UNSUB=[];MODE='local';REMOTE=false;setStatus(false);if(!ls.get('lb.skip'))showGate()}renderAcct()})
+ }catch(e){if(!$('#gate').hidden)showGate('Could not reach Google. Check the internet connection, or use this device only for now.');else toast('Google sign-in could not start. Check the internet connection.')}}
+async function signIn(){if(!AUTH){await initFirebase();if(!AUTH)return}const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});$('#gMsg').textContent='Opening Google…';
+ try{await AUTH.signInWithPopup(p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))return AUTH.signInWithRedirect(p);$('#gMsg').textContent=e.code==='auth/popup-closed-by-user'?'':authMsg(e);if(e.code!=='auth/popup-closed-by-user')toast(authMsg(e))}}
+async function signOut(){if(!(await ask(`Sign out of ${USER&&USER.email||'your account'}? Your bills stay safe in your Google account and are removed from this device until you sign in again.`,'Sign out')))return;await AUTH.signOut();INVS=[];ls.set('lb.invs',[]);ls.set('lb.draft',null);S.biz=mergeBiz(null);ls.set('lb.biz',null);S.inv=normInv(sampleInv());fill();refresh();toast('Signed out')}
+function renderAcct(){const b=$('#acct');if(INCLAUDE||!fbCfg()){b.hidden=true;return}b.hidden=false;if(USER){const n=USER.displayName||USER.email||'?';b.className='acct';b.innerHTML=`<span class="ai">${esc(n.trim().charAt(0).toUpperCase())}</span>${esc(n.split(' ')[0])}`;b.title=USER.email||''}else{b.className='acct out';b.textContent='Sign in';b.title=''}}
+$('#acct').onclick=()=>USER?signOut():signIn();
+$('#gIn').onclick=signIn;
+$('#gSkip').onclick=()=>{ls.set('lb.skip',1);hideGate();toast('Working on this device only. Sign in from Settings any time.')};
+const RULES=`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}`;
+function renderSync(){const c=$('#syncCard');if(!c)return;const H=`<h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 01-15.5 6.2M3 12a9 9 0 0115.5-6.2"/><path d="M21 4v5h-5M3 20v-5h5"/></svg></i>Sync and sign-in</h3>`;
+ if(INCLAUDE){c.innerHTML=H+`<p>This copy runs inside Claude, so it syncs through your Claude account.</p><div class="syn"><span class="ai">✓</span><div><b>${REMOTE?'Syncing live':'Connecting…'}</b><br><span class="m">Open this page on any phone or computer signed in to the same Claude account (you can sign in to Claude with Google) and the same bills, settings and designs appear, updating as you work.</span></div></div>`;return}
+ const cfg=fbCfg();
+ if(cfg&&USER){c.innerHTML=H+`<div class="syn"><span class="ai">${esc((USER.displayName||USER.email||'?').charAt(0).toUpperCase())}</span><div><b>Signed in as ${esc(USER.email||USER.displayName||'')}</b><br><span class="m">Bills, settings and designs sync live to every device where you sign in with this Google account.</span></div></div><div class="row"><button class="btn" id="sOut">Sign out</button></div>`;$('#sOut').onclick=signOut;return}
+ if(cfg){c.innerHTML=H+`<p>Google sign-in is set up${FIREBASE_CONFIG?'':' on this device'}. Sign in to sync your bills across devices.</p><div class="row"><button class="btn p" id="sIn">Sign in with Google</button>${FIREBASE_CONFIG?'':'<button class="btn danger" id="sRm">Remove setup</button>'}</div>`;$('#sIn').onclick=signIn;const rm=$('#sRm');if(rm)rm.onclick=()=>{ls.set('lb.fb',null);location.reload()};return}
+ c.innerHTML=H+`<p>Google sign-in needs a free Firebase project linked to your Google account (one time, about 10 minutes). Bills are then kept in your account and sync live to every device.</p>
+ <ol class="steps"><li>Open <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a>, click <b>Create a project</b>, name it <code>lalitha-billing</code> (Analytics can be off).</li>
+ <li><b>Build → Authentication → Get started → Google</b>: turn it on, pick your email, Save.</li>
+ <li><b>Authentication → Settings → Authorized domains → Add domain</b>: <code>${esc(location.hostname||'lalithaeventdecors.github.io')}</code></li>
+ <li><b>Build → Firestore Database → Create database</b>, location <code>asia-south1 (Mumbai)</code>, production mode. In its <b>Rules</b> tab paste the rules below and Publish.</li>
+ <li><b>Project settings (gear) → Your apps → Web &lt;/&gt;</b>, register the app, and copy the <code>firebaseConfig</code> block. Paste it below.</li></ol>
+ <pre class="rules">${esc(RULES)}</pre><div class="row" style="margin-bottom:10px"><button class="btn sm" id="cpR">Copy rules</button></div>
+ <label class="f">firebaseConfig<textarea id="fbIn" rows="5" placeholder="const firebaseConfig = { apiKey: &quot;…&quot;, authDomain: &quot;…&quot;, projectId: &quot;…&quot;, appId: &quot;…&quot; };"></textarea></label>
+ <div class="row"><button class="btn p" id="fbSave">Save and sign in</button></div><p class="hint" style="margin-top:10px">Pasting here sets up this device only. Send the same block to Claude to build it into the app so every device gets Google sign-in automatically.</p>`;
+ $('#cpR').onclick=async()=>{try{await navigator.clipboard.writeText(RULES);toast('Rules copied')}catch(e){toast('Select the rules and copy them')}};
+ $('#fbSave').onclick=async()=>{const o=parseCfg($('#fbIn').value);if(!o)return toast('That does not look like a firebaseConfig block');ls.set('lb.fb',o);await initFirebase();renderSync();if(AUTH&&!USER)signIn()}}
 function normInv(v){const d=sampleInv();delete v.total;delete v.savedAt;return {...d,eventDate:'',signed:true,...v,client:{...d.client,mobile:'',...(v.client||{})},items:v.items&&v.items.length?v.items:[blankItem()],extra:v.extra||[],colors:v.colors||{}}}
 function nextNo(preview){const st=S.biz.set,pre=st.prefix||'';const tail=s=>{const m=/(\d+)\D*$/.exec(String(s||''));return m?+m[1]:0};let n=Math.max(N(st.start,1)-1,...INVS.map(x=>tail(x.no)));if(!preview&&S.inv&&!INVS.some(x=>x.id===S.inv.id))n=Math.max(n,0);return pre+(n+1)}
 const recs=()=>INVS.map(x=>{const v=normInv(clone(x));return{...v,C:calc(v),savedAt:x.savedAt}});
@@ -1018,7 +1097,8 @@ S.inv=normInv(S.inv);
 if(!ls.get('lb.draft'))$('#note').textContent='Sample bill copied from your photo: edit anything on the left.';
 $('#billH').textContent=INVS.some(x=>x.id===S.inv.id)?'Bill '+S.inv.no:'New bill';
 setStatus(false);fill();route();
-initRemote();
+if(INCLAUDE)initRemote();else if(fbCfg()){if(!ls.get('lb.skip'))showGate('Checking your sign-in…');initFirebase()}
+renderAcct();
 setTimeout(()=>LIBS.forEach(s=>loadJs(s).catch(()=>{})),2500);
 }
 </script>
