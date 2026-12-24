@@ -111,7 +111,7 @@ body[data-page=bill] #pg-work,body[data-page=design] #pg-work{display:grid}
     <a href="#design" data-nav="design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.5-1.6 0-1.1-.9-1.4-.9-2.4 0-.9.8-1.5 1.7-1.5H17a4 4 0 004-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>Design</a>
     <a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Settings</a>
   </nav>
-  <button class="ver" id="verBtn" title="Check for updates"><b>v2.2.3</b><span>Check for updates</span></button>
+  <button class="ver" id="verBtn" title="Check for updates"><b>v2.2.4</b><span>Check for updates</span></button>
   <span class="st" id="st"><i></i><span>Saving in this browser</span></span>
   <button class="acct" id="acct" hidden></button>
   <div class="vt" role="group" aria-label="View"><button data-v="edit">Edit</button><button data-v="prev">Invoice</button></div>
@@ -266,17 +266,17 @@ table.bt2{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 <div class="wrap">
   <div class="ph" style="margin-top:0"><h2>Bills</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="audBtn">Send to auditor</button><button class="btn sm" id="csv">Register (CSV)</button><a class="btn sm p" href="#bill" data-new="1">+ New bill</a></div></div>
   <div class="flt">
-    <label>Search<input id="q" placeholder="Name, mobile, GST no., invoice no. or work" autocomplete="off"></label>
-    <label>Search in<select id="qf"><option value="all">All fields</option><option value="name">Customer name</option><option value="mobile">Mobile number</option><option value="gst">GST number</option><option value="no">Invoice number</option><option value="work">Name of the work</option></select></label>
-    <label>Status<select id="qs"><option value="all">All bills</option><option value="due">Balance due</option><option value="paid">Fully paid</option><option value="draft">Drafts</option><option value="final">Submitted</option></select></label>
-    <div class="r2">
+    <div class="srow"><label>Search<input id="q" type="search" placeholder="Name, mobile, GST no., invoice no. or work" autocomplete="off"></label><button class="btn ftog" id="ftog" type="button" aria-expanded="false">Filters</button></div>
+    <label class="mf">Search in<select id="qf"><option value="all">All fields</option><option value="name">Customer name</option><option value="mobile">Mobile number</option><option value="gst">GST number</option><option value="no">Invoice number</option><option value="work">Name of the work</option></select></label>
+    <label class="mf">Status<select id="qs"><option value="all">All bills</option><option value="due">Balance due</option><option value="paid">Fully paid</option><option value="draft">Drafts</option><option value="final">Submitted</option></select></label>
+    <div class="r2 mf">
       <label>Dates are<select id="qd"><option value="event">Event date</option><option value="bill">Bill date</option></select></label>
       <label style="grid-column:span 2">Date range<button class="rbtn wide" id="qrBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>All dates</span><i>▾</i></button></label>
       <label>Sort<select id="qo"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="amt">Highest amount</option><option value="ev">Event date</option></select></label>
     </div>
   </div>
   <div class="rs"><span id="rsN"></span><button class="btn sm" id="qClr">Clear filters</button></div>
-  <table class="bt2 stack"><thead><tr><th>Invoice</th><th>Customer</th><th>Work and event</th><th class="n">Grand total</th><th class="n">Balance</th><th></th></tr></thead><tbody id="btb"></tbody></table>
+  <table class="bt2"><thead><tr><th>Invoice</th><th>Customer</th><th>Work and event</th><th class="n">Grand total</th><th class="n">Balance</th><th></th></tr></thead><tbody id="btb"></tbody></table>
 </div>
 </main>
 
@@ -663,6 +663,57 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .upd h4{margin:0 0 4px;font-size:16px}.upd ul{margin:6px 0 10px;padding-left:18px;font-size:13.5px;color:var(--mut)}
 .team li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:14px}.team li span{margin-right:auto;overflow-wrap:anywhere}
 .team{list-style:none;margin:0 0 12px;padding:0}
+html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+a,button,label,select{touch-action:manipulation}
+.srow{display:flex;gap:8px;align-items:flex-end}.srow label{flex:1}.ftog{display:none}
+@media(max-width:600px){
+ body{font-size:15px}
+ .wrap{padding:12px 12px 20px}
+ .dh{border-radius:18px;padding:18px 16px;gap:14px}.big{font-size:34px;letter-spacing:-.5px}.bigL{font-size:13px;margin-top:6px}.hi{font-size:13.5px}.dt{margin:2px 0 12px;font-size:12.5px}.qa{margin-top:14px;gap:8px}
+ .qs{padding:4px;border-radius:12px}.qs input{min-height:40px}.mini span{font-size:12px;padding:4px 10px}
+ .btn{min-height:38px;padding:0 13px;font-size:13.5px;border-radius:10px}.btn.sm{min-height:34px;padding:0 10px;font-size:12.5px}
+ .ph{margin:18px 0 10px;gap:8px}.ph h2{font-size:18px}
+ .kpis{gap:10px}.kpi{padding:12px;border-radius:14px}.kpi .ic{width:30px;height:30px;border-radius:9px;margin-bottom:6px}.kpi .ic svg{width:16px;height:16px}.kpi b{font-size:19px;margin:0 0 4px}.kpi span{font-size:12px}.dl{font-size:10.5px;padding:1px 7px}
+ .card{padding:14px;border-radius:14px}.card h3{font-size:15px;margin-bottom:8px}.ch small{font-size:11.5px}
+ .chart{height:160px;padding-top:20px}.cx span{font-size:10px}
+ .grid2,.grid3{gap:10px;margin-top:10px}
+ .ring{grid-template-columns:104px 1fr;gap:12px}.ring svg{width:104px;height:104px}.ring .ctr b{font-size:19px}.lg2 div{font-size:12.5px}
+ .lst li{grid-template-columns:32px 1fr auto;padding:7px 4px;gap:1px 10px}.av{width:32px;height:32px;border-radius:10px;font-size:13px}.lst .a{font-size:13.5px}
+ .tl li{padding-bottom:10px;font-size:14px}.hb .t{font-size:12.5px}
+ .sc{padding:14px;border-radius:14px}.sc h3{font-size:15px}.sc h3 i{width:28px;height:28px}.sc>p{font-size:12.5px;margin-bottom:10px}.sg2{gap:10px}
+ .f{font-size:12.5px;margin-bottom:8px}
+ .f input,.f select,.f textarea,.item input,.item textarea,.flt input,.flt select,.xf input{min-height:40px;padding:7px 10px;border-radius:9px;font-size:16px}
+ .flt{grid-template-columns:1fr;padding:12px;gap:8px;border-radius:14px}.flt label{font-size:12px}.flt .r2{grid-template-columns:1fr 1fr;gap:8px}.flt .r2>label[style]{grid-column:1/-1!important}
+ .ftog{display:inline-flex;min-height:40px}.flt:not(.open) .mf{display:none}
+ .rs{margin:12px 0 8px;font-size:13px}
+ .pane{padding:12px 12px 20px}legend{font-size:14px;margin-bottom:6px}fieldset{margin-bottom:16px}
+ .edh{padding:12px 12px 0}.edh h2{font-size:17px}.edh p{font-size:12.5px}
+ .tabs{margin-top:8px}.tabs button{min-height:42px;font-size:13.5px}
+ .item{padding:8px 10px 2px;border-radius:12px}.ih{font-size:13px}.ib{width:32px;height:32px;font-size:13px}.item label{font-size:12px;margin-bottom:6px}
+ .chip{min-height:30px;font-size:12px;padding:0 9px}
+ .sum{font-size:13px;padding:8px 12px}.sum b{font-size:15px}
+ .seg{margin-bottom:10px}.seg button{min-height:38px;font-size:12.5px}
+ .ck{font-size:13.5px;min-height:36px}
+ .rbtn{min-height:40px;font-size:13px}
+ .bar{padding:6px 10px;gap:6px}.mt2{font-size:15px}.acct{min-height:34px;font-size:12.5px}.acct .ai{width:26px;height:26px;font-size:12px}.vt button{min-height:34px;padding:0 11px;font-size:13px}.eo .btn{min-height:36px}
+ .bnav a{font-size:10.5px;transition:color .2s,transform .15s}.bnav a:active{transform:scale(.94)}.bnav a svg{width:20px;height:20px}
+ .subbar{padding:10px 12px;gap:8px}.subbar .tx{font-size:13px;flex-basis:100%}
+ .dlg{padding:16px;border-radius:16px}.dlg h3{font-size:16px}
+ .tools button,.tools label{min-height:52px;font-size:11px}
+ .toast{bottom:calc(92px + env(safe-area-inset-bottom));font-size:13px;max-width:calc(100vw - 32px)}
+ .pv{padding:12px 8px 24px}
+ .sigrow .sigbox{width:140px}
+ table.bt2{display:block;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+ .bt2 thead{display:none}.bt2 tbody{display:block}
+ .bt2 tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:var(--sh)}
+ .bt2 tbody tr:hover{background:var(--panel)}
+ .bt2 td{display:block;padding:0;border:0;font-size:13.5px}
+ .bt2 td:nth-child(1){grid-column:1;grid-row:1}.bt2 td:nth-child(4){grid-column:2;grid-row:1;text-align:right;font-weight:600;font-size:15px}
+ .bt2 td:nth-child(2){grid-column:1;grid-row:2}.bt2 td:nth-child(5){grid-column:2;grid-row:2;text-align:right}
+ .bt2 td:nth-child(3){grid-column:1/-1;grid-row:3}.bt2 td:nth-child(6){grid-column:1/-1;grid-row:4;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)}
+ .bt2 td[colspan]{grid-column:1/-1;grid-row:auto}
+ .bt2 .acts{justify-content:stretch;gap:6px}.bt2 .acts .btn{flex:1;min-height:34px;padding:0 6px}
+}
 #printArea{display:none}
 @media print{@page{size:A4;margin:0}body>*{display:none!important}body>#printArea{display:block!important}#printArea .sh{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:page}html,body{background:#fff!important;margin:0}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,0);background:#2a1d17;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:60;max-width:90vw;transition:opacity .3s,transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -670,7 +721,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 </style>
 <div id="gate" hidden><i class="blob b1"></i><i class="blob b2"></i><div class="gbox"><div class="glogo"><img id="gLogo" alt="Lalitha Event Decors"></div><h1>Lalitha Billing</h1><p>Sign in to keep your bills, settings and designs the same on every phone and computer.</p><button class="gbtn" id="gIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button><button class="glink" id="gOut" hidden>Sign out and use another account</button><p class="gsm" id="gMsg"></p></div></div>
 <nav class="bnav" aria-label="Main"><a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#bills" data-nav="bills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Bills</a><a href="#bill" data-new="1" class="bnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>New</a><a href="#design" data-nav="design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/></svg>Design</a><a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</a></nav>
-<footer class="mfoot"><span>Lalitha Billing · version 2.2.3</span><button class="btn sm" id="verBtn2">Check for updates</button></footer>
+<footer class="mfoot"><span>Lalitha Billing · version 2.2.4</span><button class="btn sm" id="verBtn2">Check for updates</button></footer>
 <div id="ov"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8a4c"/><stop offset="1" stop-color="#5fd394"/></linearGradient></defs></svg>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -942,7 +993,7 @@ $('#cReset').onclick=()=>{S.inv.colors={};renderColors();changed('inv')};
 
 /* tabs */
 let curTab='biz';
-function setTab(t){curTab=t;$$('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));if(t==='layout'){renderPanel();if(innerWidth<=900){document.body.dataset.v='prev';toast('Tap a part of the invoice to select it. Use Edit to see its settings.')}}render()}
+function setTab(t){curTab=t;$$('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));if(t==='layout'){renderPanel();if(innerWidth<=900){document.body.dataset.v='prev';toast('Tap a part of the invoice to change it, or drag it to move it.')}}render()}
 $$('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $$('.vt button').forEach(b=>b.onclick=()=>{document.body.dataset.v=b.dataset.v;window.scrollTo(0,0);rescale()});
 
@@ -1016,7 +1067,7 @@ scaler.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-dr
  else if(drag.mode==='move'){o.x=Math.round(N(s.x)+dx);o.y=Math.round(N(s.y)+dy)}
  else{o.w=Math.max(8,Math.round(N(s.w)+dx));if(o.t!=='text'&&o.t!=='line')o.h=Math.max(8,Math.round(N(s.h)+(o.t==='circle'&&!e.shiftKey?dx:dy)))}
  cancelAnimationFrame(raf);raf=requestAnimationFrame(drawSheet)});
-const endDrag=()=>{if(!drag)return;if(drag.moved){UNDO.push(drag.u);lastU=Date.now();renderPanel();changed('biz')}drag=null};
+const endDrag=()=>{if(!drag)return;if(drag.moved){UNDO.push(drag.u);lastU=Date.now();renderPanel();changed('biz')}else if(innerWidth<=900&&drag.mode==='move'){document.body.dataset.v='edit';setTimeout(()=>{const d=$('#dp');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})},60)}drag=null};
 scaler.addEventListener('pointerup',endDrag);scaler.addEventListener('pointercancel',endDrag);
 document.addEventListener('keydown',e=>{if(!isLay())return;if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}
@@ -1203,10 +1254,11 @@ function renderBills(){const q=$('#q').value.trim().toLowerCase(),qf=$('#qf').va
  const tot=L.reduce((s,r)=>s+r.C.grand,0),due=L.reduce((s,r)=>s+Math.max(0,r.C.bal),0);
  $('#rsN').innerHTML=`<b>${L.length}</b> bill${L.length===1?'':'s'} · billed <b>${inr0(tot)}</b> · due <b>${inr0(due)}</b>`;
  const hl=s=>{const t=esc(s||'');if(!q||qf==='mobile')return t;const qe=esc(q),i=t.toLowerCase().indexOf(qe);return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+qe.length)+'</mark>'+t.slice(i+qe.length)};
- $('#btb').innerHTML=L.length?L.map((r,i)=>`<tr style="--d:${Math.min(i,12)*35}ms"><td><b>#${hl(r.no)}</b> ${r.status==="draft"?'<span class="pill dr">Draft</span>':'<span class="pill ok">Submitted</span>'}<div class="m">${dmy(r.date)}</div></td><td>${hl(r.client.name)||'<span class="m">No name</span>'}<div class="m">${hl(r.client.mobile)}${r.client.gst?' · GST '+hl(r.client.gst):''}</div></td><td>${hl(r.work)}<div class="m">${r.eventDate?'Event '+dmy(r.eventDate):''}</div></td><td class="n">${inr0(r.C.grand)}</td><td class="n">${r.C.bal>.5?`<span class="pill due">${inr0(r.C.bal)}</span>`:'<span class="pill ok">Paid</span>'}</td><td><div class="acts"><button class="btn sm" data-o="${esc(r.id)}">Open</button><button class="btn sm" data-e="${esc(r.id)}">Edit</button><button class="btn sm" data-d="${esc(r.id)}">Copy</button><button class="btn sm" data-x="${esc(r.id)}" aria-label="Delete bill ${esc(r.no)}">Delete</button></div></td></tr>`).join(''):`<tr><td colspan="6"><div class="empty">${INVS.length?'No bills match. Try fewer words or clear the filters.':'No saved bills yet. Make a bill and press Save; it is listed here.'}</div></td></tr>`}
+ $('#btb').innerHTML=L.length?L.map((r,i)=>`<tr style="--d:${Math.min(i,12)*35}ms"><td><b>${hl(r.no)}</b> ${r.status==="draft"?'<span class="pill dr">Draft</span>':'<span class="pill ok">Submitted</span>'}<div class="m">${dmy(r.date)}</div></td><td>${hl(r.client.name)||'<span class="m">No name</span>'}<div class="m">${hl(r.client.mobile)}${r.client.gst?' · GST '+hl(r.client.gst):''}</div></td><td>${hl(r.work)}<div class="m">${r.eventDate?'Event '+dmy(r.eventDate):''}</div></td><td class="n">${inr0(r.C.grand)}</td><td class="n">${r.C.bal>.5?`<span class="pill due">${inr0(r.C.bal)}</span>`:'<span class="pill ok">Paid</span>'}</td><td><div class="acts"><button class="btn sm" data-o="${esc(r.id)}">Open</button><button class="btn sm" data-e="${esc(r.id)}">Edit</button><button class="btn sm" data-d="${esc(r.id)}">Copy</button><button class="btn sm" data-x="${esc(r.id)}" aria-label="Delete bill ${esc(r.no)}">Delete</button></div></td></tr>`).join(''):`<tr><td colspan="6"><div class="empty">${INVS.length?'No bills match. Try fewer words or clear the filters.':'No saved bills yet. Make a bill and press Save; it is listed here.'}</div></td></tr>`}
 ['#q','#qf','#qs','#qd','#qo'].forEach(s=>$(s).addEventListener('input',renderBills));
 let BR=mkRange('all');const setBR=r=>{BR=r;$('#qrBtn span').textContent=r.label;renderBills()};
 $('#qrBtn').onclick=e=>{e.stopPropagation();datePicker($('#qrBtn'),BR,setBR)};
+$('#ftog').onclick=()=>{const f=$('.flt'),o=!f.classList.contains('open');f.classList.toggle('open',o);$('#ftog').setAttribute('aria-expanded',String(o));$('#ftog').textContent=o?'Hide filters':'Filters'};
 $('#qClr').onclick=()=>{$('#q').value='';BR=mkRange('all');$('#qrBtn span').textContent=BR.label;$('#qf').value='all';$('#qs').value='all';renderBills()};
 $('#btb').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.o)openBill(b.dataset.o);
@@ -1298,7 +1350,7 @@ function openAuditor(){let AR=mkRange('lastMonth'),sel=new Set(),pack=null;const
 $('#audBtn').onclick=openAuditor;
 
 /* ---------- version and updates ---------- */
-const APP_VERSION='2.2.3';
+const APP_VERSION='2.2.4';
 
 const vnum=v=>String(v||'0').split('.').map(n=>parseInt(n)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
@@ -1315,7 +1367,7 @@ function splash(){const s=$('#splash');$('#spLogo').src=logoSrc()||LOGO;$('#spVe
 /* ---------- routing ---------- */
 let PAGE='home';
 const PAGES=['home','bills','bill','design','settings'];
-function route(){const h=location.hash.slice(1),was=PAGE;PAGE=PAGES.includes(h)?h:'home';document.body.dataset.page=PAGE;const navK=PAGE==='bill'?'bills':PAGE;$$('[data-nav]').forEach(a=>a.dataset.nav===navK?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+function route(){const h=location.hash.slice(1),was=PAGE;PAGE=PAGES.includes(h)?h:'home';if(was!==PAGE)document.body.dataset.v='edit';closePicker();document.body.dataset.page=PAGE;const navK=PAGE==='bill'?'bills':PAGE;$$('[data-nav]').forEach(a=>a.dataset.nav===navK?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(PAGE==='bill'){$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-bill'));curTab='bill'}else if(PAGE==='design'){setTab(curTab==='bill'?'biz':curTab)}
  const el=document.getElementById(PAGE==='bill'||PAGE==='design'?'pg-work':'pg-'+PAGE);if(was!==PAGE||!el.classList.contains('enter')){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}
  refresh();window.scrollTo(0,0)}

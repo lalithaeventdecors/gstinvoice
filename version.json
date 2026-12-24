@@ -1,7 +1,9 @@
 {
-  "version": "2.2.3",
+  "version": "2.2.4",
   "notes": [
-    "New bills start empty; the sample bill no longer appears on new devices",
-    "Date boxes fit the screen on iPhone"
+    "Phone layout redone: smaller text and buttons, smoother taps",
+    "Bills on phones show as cards, with filters tucked behind a Filters button",
+    "Design opens on its settings (not the invoice view) when you switch pages",
+    "In Layout, tap a part of the invoice to open its settings, or drag to move it"
   ]
 }
