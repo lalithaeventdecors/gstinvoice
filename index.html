@@ -957,7 +957,7 @@ async function initRemote(){
 
 /* ---------- Google sign-in (Firebase) for the website version ---------- */
 /* Paste the firebaseConfig object from your Firebase project here so every device gets Google sign-in automatically: */
-const FIREBASE_CONFIG=null;
+const FIREBASE_CONFIG={apiKey:"AIzaSyB9-j8SpBVZZMK1ij8Xa6v3qRPadjJ4KR8",authDomain:"lalitha-billing.firebaseapp.com",projectId:"lalitha-billing",storageBucket:"lalitha-billing.firebasestorage.app",messagingSenderId:"1066402752835",appId:"1:1066402752835:web:8d8591da5d2f129bade7f6"};
 const FBV='10.12.2',FBJS=['app','auth','firestore'].map(n=>`https://www.gstatic.com/firebasejs/${FBV}/firebase-${n}-compat.js`);
 const fbCfg=()=>FIREBASE_CONFIG||ls.get('lb.fb');
 function parseCfg(t){const o={};['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'].forEach(k=>{const m=new RegExp(k+`["']?\\s*:\\s*["']([^"']+)["']`).exec(t||'');if(m)o[k]=m[1]});return o.apiKey&&o.projectId&&o.authDomain&&o.appId?o:null}
