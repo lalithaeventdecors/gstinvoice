@@ -1,7 +1,9 @@
 {
-  "version": "2.2.1",
+  "version": "2.2.2",
   "notes": [
-    "New \"Including GST\" switch in Tax and payment: type the final amount and the bill works out taxable value, CGST and SGST",
-    "Settings → New bill defaults: choose whether amounts include GST by default"
+    "GST numbers are always in capital letters",
+    "Save draft takes you to the Bills page",
+    "Download PDF saves the file straight away, without a pop-up",
+    "Removed the extra WhatsApp / PDF buttons from the top bar and the print option"
   ]
 }
