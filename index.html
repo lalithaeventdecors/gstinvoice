@@ -108,7 +108,7 @@ body[data-page=bill] #pg-work,body[data-page=design] #pg-work{display:grid}
     <a href="#design" data-nav="design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.5-1.6 0-1.1-.9-1.4-.9-2.4 0-.9.8-1.5 1.7-1.5H17a4 4 0 004-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>Design</a>
     <a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Settings</a>
   </nav>
-  <button class="ver" id="verBtn" title="Check for updates"><b>v2.2.0</b><span>Check for updates</span></button>
+  <button class="ver" id="verBtn" title="Check for updates"><b>v2.2.1</b><span>Check for updates</span></button>
   <span class="st" id="st"><i></i><span>Saving in this browser</span></span>
   <button class="acct" id="acct" hidden></button>
   <div class="vt" role="group" aria-label="View"><button data-v="edit">Edit</button><button data-v="prev">Invoice</button></div>
@@ -317,6 +317,7 @@ table.bt2{width:100%;border-collapse:separate;border-spacing:0;background:var(--
       <div class="g2"><label class="f">GST type<select data-k="biz.set.tax"><option value="split">CGST + SGST</option><option value="igst">IGST</option><option value="none">No GST</option></select></label><label class="f">Total GST %<input data-k="biz.set.rate" inputmode="decimal"></label></div>
       <div class="g2"><label class="f">Theme<select data-k="biz.set.theme" id="setTheme"></select></label><label class="f">Filled-in details<select data-k="biz.set.hand"><option value="1">Handwritten</option><option value="0">Typed</option></select></label></div>
       <label class="ck"><input type="checkbox" data-k="biz.set.round"> Round grand total to whole rupees</label>
+      <label class="ck"><input type="checkbox" data-k="biz.set.incl"> Amounts include GST by default</label>
     </section>
     <section class="sc rise wide" style="--d:120ms"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17c3-1 4-6 6-6s1 5 3 5 3-4 5-4 2 3 4 3"/><path d="M3 21h18"/></svg></i>Digital signature</h3><p>Draw your signature with a finger, mouse or pen, or upload a scanned one. It prints above "Signature" on every bill you sign.</p>
       <div class="sg2"><div><div class="sigbox sigPrev"></div><div class="row"><button class="btn" data-sig="draw">Draw signature</button><label class="btn">Upload signature<input type="file" accept="image/*" data-sig="up" hidden></label><button class="btn danger" data-sig="rm">Remove</button></div></div>
@@ -455,6 +456,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
       <p class="hint">Fill Rate/day and the amount is qty × rate × days. Leave rate empty to type a lump-sum amount.</p>
     </fieldset>
     <fieldset><legend>Tax and payment</legend>
+      <p class="hint" style="margin:0 0 6px">Are the amounts you typed before GST or including GST?</p><div class="seg" id="inclSeg"><button data-incl="0">Before GST (add tax)</button><button data-incl="1">Including GST</button></div>
       <div class="g2"><label class="f">GST type<select data-k="inv.tax"><option value="split">CGST + SGST</option><option value="igst">IGST</option><option value="none">No GST</option></select></label><label class="f">Total GST %<input data-k="inv.rate" inputmode="decimal"></label></div>
       <label class="ck"><input type="checkbox" data-k="inv.round"> Round grand total to whole rupees</label>
       <label class="f">Advance received (₹)<input data-k="inv.adv" inputmode="decimal"></label>
@@ -665,7 +667,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 </style>
 <div id="gate" hidden><i class="blob b1"></i><i class="blob b2"></i><div class="gbox"><div class="glogo"><img id="gLogo" alt="Lalitha Event Decors"></div><h1>Lalitha Billing</h1><p>Sign in to keep your bills, settings and designs the same on every phone and computer.</p><button class="gbtn" id="gIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button><button class="glink" id="gOut" hidden>Sign out and use another account</button><p class="gsm" id="gMsg"></p></div></div>
 <nav class="bnav" aria-label="Main"><a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#bills" data-nav="bills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Bills</a><a href="#bill" data-new="1" class="bnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>New</a><a href="#design" data-nav="design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/></svg>Design</a><a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</a></nav>
-<footer class="mfoot"><span>Lalitha Billing · version 2.2.0</span><button class="btn sm" id="verBtn2">Check for updates</button></footer>
+<footer class="mfoot"><span>Lalitha Billing · version 2.2.1</span><button class="btn sm" id="verBtn2">Check for updates</button></footer>
 <div id="ov"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8a4c"/><stop offset="1" stop-color="#5fd394"/></linearGradient></defs></svg>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -812,7 +814,12 @@ let dirty=false;
 
 /* ---------- maths ---------- */
 const itemAmt=it=>num(it.rate)>0?(num(it.qty)||1)*num(it.rate)*(num(it.days)||1):num(it.amt);
-function calc(v=S.inv){const sub=v.items.reduce((a,it)=>a+itemAmt(it),0),r=num(v.rate);let t1=0,t2=0;if(v.tax==='split')t1=t2=sub*r/200;else if(v.tax==='igst')t1=sub*r/100;const raw=sub+t1+t2,grand=v.round?Math.round(raw):Math.round(raw*100)/100,adv=num(v.adv);return{sub,t1,t2,raw,grand,ro:grand-raw,adv,bal:grand-adv}}
+const r2=n=>Math.round(n*100)/100;
+const effRate=v=>v.tax==='none'?0:num(v.rate);
+const lineAmt=(it,v=S.inv)=>v.incl?r2(itemAmt(it)/(1+effRate(v)/100)):itemAmt(it);
+function calc(v=S.inv){const r=num(v.rate),gross=v.items.reduce((a,it)=>a+itemAmt(it),0),sub=v.incl?v.items.reduce((a,it)=>a+lineAmt(it,v),0):gross;let t1=0,t2=0;
+ if(v.tax==='split'){t1=t2=v.incl?r2(sub*r/200):sub*r/200}else if(v.tax==='igst')t1=v.incl?r2(sub*r/100):sub*r/100;
+ const raw=sub+t1+t2,base=v.incl?gross:raw,grand=v.round?Math.round(base):r2(base),adv=num(v.adv);return{sub,t1,t2,raw,gross,grand,ro:grand-raw,adv,bal:grand-adv}}
 const ONES=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],TENS=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
 const w2=n=>n<20?ONES[n]:TENS[Math.floor(n/10)]+(n%10?' '+ONES[n%10]:'');
 const w3=n=>(n>=100?ONES[Math.floor(n/100)]+' Hundred'+(n%100?' ':''):'')+(n%100?w2(n%100):'');
@@ -842,7 +849,7 @@ function sheetHTML(u,themeId,plain,design){
  const lg=logoSrc();
  const brand=lg?`<img class="logo" src="${lg}" alt="">`:`<div class="brand">${esc(b.name)}<sup>${esc(b.mark)}</sup></div><svg width="230" height="10" style="display:block"><path d="M4 7Q120 0 226 5" stroke="${k.acc}" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><div class="tag">${esc(b.tagline)}</div><div class="since">${esc(b.since)}</div>`;
  const svcs=b.services.split(',').map(s=>s.trim()).filter(Boolean);
- const cell=(it,key,i)=>{switch(key){case'sl':return V(i+1);case'part':return V(it.p);case'qty':return V(it.qty);case'units':return V(it.units);case'rate':return num(it.rate)>0?V(fmt(num(it.rate))):'';case'days':return V(it.days);case'amt':{const a=itemAmt(it);return a||it.amt||it.rate?V(fmt(a)):''}}};
+ const cell=(it,key,i)=>{switch(key){case'sl':return V(i+1);case'part':return V(it.p);case'qty':return V(it.qty);case'units':return V(it.units);case'rate':return num(it.rate)>0?V(fmt(v.incl?r2(num(it.rate)/(1+effRate(v)/100)):num(it.rate))):'';case'days':return V(it.days);case'amt':{const a=lineAmt(it,v);return a||it.amt||it.rate?V(fmt(a)):''}}};
  const rows=v.items.map((it,i)=>`<div class="tr">${cols.map(x=>`<div class="${x[2]}">${cell(it,x[0],i)}</div>`).join('')}</div>`).join('');
  const r=num(v.rate);const tot=[[L.sub,fmt(C.sub)]];
  if(v.tax==='split')tot.push([`${L.cgst} ${pct(r/2)}`,fmt(C.t1)],[`${L.sgst} ${pct(r/2)}`,fmt(C.t2)]);
@@ -892,7 +899,7 @@ function renderSig(){$$('.sigPrev').forEach(b=>b.innerHTML=sigOk()?`<img src="${
 function renderHand(){$$('#hand button').forEach(b=>b.setAttribute('aria-pressed',String(+!!S.inv.hand===+b.dataset.h)))}
 function renderColors(){const t=thOf(S.inv.theme),c=S.inv.colors||{};$$('[data-c]').forEach(el=>{const d={acc:t.acc,line:t.line,paper:t.ph,val:t.val}[el.dataset.c];el.value=c[el.dataset.c]||d})}
 function renderCusts(){const m=new Map();INVS.forEach(x=>{const n=(x.client&&x.client.name||'').trim();if(n&&!m.has(n))m.set(n,x.client)});$('#custs').innerHTML=[...m.keys()].slice(0,200).map(n=>`<option value="${esc(n)}">`).join('')}
-function renderSum(){const C=calc(),v=S.inv,r=num(v.rate);$('#sum').innerHTML=`<div><span>Sub total</span><span>₹ ${fmt(C.sub)}</span></div>${v.tax!=='none'?`<div><span>GST ${pct(r)}</span><span>₹ ${fmt(C.t1+C.t2)}</span></div>`:''}${Math.abs(C.ro)>=.005?`<div><span>Round off</span><span>${fmt(C.ro)}</span></div>`:''}<div><b>Grand total</b><b>₹ ${fmt(C.grand)}</b></div><div><span>Balance due</span><span>₹ ${fmt(C.bal)}</span></div>`;$('#wordsIn').placeholder=inWords(C.grand)}
+function renderSum(){const C=calc(),v=S.inv,r=num(v.rate);$$('#inclSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+!!v.incl===+b.dataset.incl)));$('#sum').innerHTML=(v.incl?`<div><span>Amounts typed (incl. GST)</span><span>₹ ${fmt(C.gross)}</span></div>`:'')+`<div><span>${v.incl?'Taxable value':'Sub total'}</span><span>₹ ${fmt(C.sub)}</span></div>${v.tax!=='none'?`<div><span>GST ${pct(r)}</span><span>₹ ${fmt(C.t1+C.t2)}</span></div>`:''}${Math.abs(C.ro)>=.005?`<div><span>Round off</span><span>${fmt(C.ro)}</span></div>`:''}<div><b>Grand total</b><b>₹ ${fmt(C.grand)}</b></div><div><span>Balance due</span><span>₹ ${fmt(C.bal)}</span></div>`;$('#wordsIn').placeholder=inWords(C.grand)}
 function renderSettings(){renderSync();renderTeam();renderFonts();$('#verLine').innerHTML=`You are on version <b>${APP_VERSION}</b>${INCLAUDE?'. The Claude copy always opens the newest version.':'.'}`;const st=$('#setTheme');if(!st.options.length)st.innerHTML=TH.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');$$('#pg-settings [data-k]').forEach(el=>{if(el===document.activeElement)return;const v=getP(el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});if(!st.options.length)st.innerHTML=TH.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');st.value=S.biz.set.theme;$('#nxt').textContent=nextNo(true);
  $('#dataLine').textContent=`${INVS.length} saved bill${INVS.length===1?'':'s'}. ${REMOTE?'Stored in your Claude account, so they show on your other devices too.':'Stored in this browser only. Download a backup now and then.'}`;
  document.body.classList.toggle('nomo',!S.biz.set.motion)}
@@ -924,6 +931,7 @@ $('#addX').onclick=()=>{(S.inv.extra=S.inv.extra||[]).push({k:'',v:''});renderX(
 $('#xf').addEventListener('click',e=>{const b=e.target.closest('[data-xa]');if(!b)return;S.inv.extra.splice(+b.closest('.xf').dataset.x,1);renderX();changed('inv')});
 $('[data-k="inv.client.name"]').addEventListener('change',e=>{const n=e.target.value.trim();const prev=INVS.find(x=>x.client&&x.client.name===n);const c=S.inv.client;if(prev&&!c.mobile&&!c.addr){c.mobile=prev.client.mobile||'';c.addr=prev.client.addr||'';c.gst=prev.client.gst||'';fill();changed('inv');toast('Filled in from an earlier bill')}});
 $('#wbGo').onclick=()=>{const T=num($('#wb').value);if(!T)return toast('Type the total amount first');const r=S.inv.tax==='none'?0:num(S.inv.rate);const sub=Math.round(T/(1+r/100)*100)/100;const a=S.inv.items;let it=[...a].reverse().find(x=>!(num(x.rate)>0));if(!it){it=blankItem();a.push(it)}const others=a.filter(x=>x!==it).reduce((s,x)=>s+itemAmt(x),0);it.amt=String(Math.max(0,Math.round((sub-others)*100)/100));S.inv.round=true;fill();changed('inv');toast(`Sub total set to ₹ ${fmt(sub)}`)};
+$$('#inclSeg button').forEach(b=>b.onclick=()=>{if(S.inv.status!=='draft')return;S.inv.incl=b.dataset.incl==='1';changed('inv')});
 $$('#hand button').forEach(b=>b.onclick=()=>{S.inv.hand=b.dataset.h==='1';S.biz.set.hand=b.dataset.h;renderHand();changed('inv');changed('biz')});
 $('#thg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=thOf(b.dataset.t);S.inv.theme=t.id;S.inv.hand=!!t.hand;S.inv.colors={};S.biz.set.theme=t.id;S.biz.set.hand=t.hand?'1':'0';renderHand();renderColors();changed('inv');changed('biz')});
 $('#cReset').onclick=()=>{S.inv.colors={};renderColors();changed('inv')};
@@ -1201,7 +1209,7 @@ $('#btb').addEventListener('click',async e=>{const b=e.target.closest('button');
  else if(b.dataset.d){const r=INVS.find(x=>x.id===b.dataset.d);S.inv=normInv({...clone(r),id:uid(),no:nextNo(),date:today(),eventDate:'',adv:'',status:'draft',submittedAt:0,submittedBy:''});dirty=true;fill();$('#billH').textContent='New bill (copy)';location.hash='bill';toast('Copied as a new bill')}
  else if(b.dataset.x){const r=INVS.find(x=>x.id===b.dataset.x);if(await ask(`Delete bill ${r.no} for ${r.client?.name||'this customer'}? This can't be undone.`,'Delete'))delInv(r.id)}});
 async function openBill(id){const r=INVS.find(x=>x.id===id);if(!r)return;if(dirty&&S.inv.id!==id&&!(await ask('Open this bill? Changes to the bill you were editing are not saved yet.','Open anyway')))return;S.inv=normInv(clone(r));dirty=false;fill();$('#billH').textContent='Bill '+r.no;location.hash='bill'}
-async function newBill(){if(dirty&&!(await ask('Start a new bill? The current one has unsaved changes.','Start new')))return false;const st=S.biz.set;S.inv={id:uid(),no:nextNo(),date:today(),eventDate:'',work:'',client:{name:'',mobile:'',addr:'',gst:''},extra:[],items:[blankItem()],tax:st.tax,rate:st.rate,round:!!st.round,adv:'',words:'',theme:st.theme,hand:st.hand==='1'||st.hand===true,colors:{},signed:!!st.signDefault,status:'draft'};dirty=false;$('#note').textContent='';$('#billH').textContent='New bill';fill();document.body.dataset.v='edit';return true}
+async function newBill(){if(dirty&&!(await ask('Start a new bill? The current one has unsaved changes.','Start new')))return false;const st=S.biz.set;S.inv={id:uid(),no:nextNo(),date:today(),eventDate:'',work:'',client:{name:'',mobile:'',addr:'',gst:''},extra:[],items:[blankItem()],tax:st.tax,rate:st.rate,round:!!st.round,incl:!!st.incl,adv:'',words:'',theme:st.theme,hand:st.hand==='1'||st.hand===true,colors:{},signed:!!st.signDefault,status:'draft'};dirty=false;$('#note').textContent='';$('#billH').textContent='New bill';fill();document.body.dataset.v='edit';return true}
 document.addEventListener('click',async e=>{const a=e.target.closest('[data-new]');if(!a)return;e.preventDefault();if(await newBill())location.hash='bill'});
 
 /* ---------- settings ---------- */
@@ -1285,7 +1293,7 @@ function openAuditor(){let AR=mkRange('lastMonth'),sel=new Set(),pack=null;const
 $('#audBtn').onclick=openAuditor;
 
 /* ---------- version and updates ---------- */
-const APP_VERSION='2.2.0';
+const APP_VERSION='2.2.1';
 
 const vnum=v=>String(v||'0').split('.').map(n=>parseInt(n)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};

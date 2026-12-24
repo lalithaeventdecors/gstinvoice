@@ -1,10 +1,7 @@
 {
-  "version": "2.2.0",
+  "version": "2.2.1",
   "notes": [
-    "Bills now have Save draft and Submit, with a confirmation step",
-    "WhatsApp and Download PDF appear after a bill is submitted; WhatsApp lets you pick any contact",
-    "Edit button for bills, and Draft / Submitted labels",
-    "Ubuntu font, with font choices for headings, sub headings and body",
-    "Smaller date picker, version and update button in the header, bottom menu on phones"
+    "New \"Including GST\" switch in Tax and payment: type the final amount and the bill works out taxable value, CGST and SGST",
+    "Settings → New bill defaults: choose whether amounts include GST by default"
   ]
 }
