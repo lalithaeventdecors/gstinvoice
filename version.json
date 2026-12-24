@@ -1,9 +1,7 @@
 {
-  "version": "2.2.2",
+  "version": "2.2.3",
   "notes": [
-    "GST numbers are always in capital letters",
-    "Save draft takes you to the Bills page",
-    "Download PDF saves the file straight away, without a pop-up",
-    "Removed the extra WhatsApp / PDF buttons from the top bar and the print option"
+    "New bills start empty; the sample bill no longer appears on new devices",
+    "Date boxes fit the screen on iPhone"
   ]
 }

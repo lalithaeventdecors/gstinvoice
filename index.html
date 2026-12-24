@@ -89,6 +89,8 @@ body[data-page=bill]:not(.final) .eo-d{display:flex}
 .subbar{display:none;align-items:center;gap:10px;flex-wrap:wrap;border-radius:14px;padding:12px 14px;margin-bottom:14px;background:light-dark(#e3f4ea,#1d3426);border:1px solid light-dark(#b9e2c8,#2c5a3c);animation:rise .35s ease both}
 body.final .subbar{display:flex}.subbar .tx{margin-right:auto;font-size:14px}.subbar b{color:var(--ok)}
 input[data-k="inv.client.gst"],input[data-k="biz.gstin"]{text-transform:uppercase}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
 #billFs{border:0;margin:0;padding:0;min-width:0}#billFs:disabled{opacity:.72}
 .pill.dr{background:light-dark(#fff1cc,#3a2e10);color:#a86b00}
 .page{display:none}
@@ -109,7 +111,7 @@ body[data-page=bill] #pg-work,body[data-page=design] #pg-work{display:grid}
     <a href="#design" data-nav="design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.5-1.6 0-1.1-.9-1.4-.9-2.4 0-.9.8-1.5 1.7-1.5H17a4 4 0 004-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>Design</a>
     <a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Settings</a>
   </nav>
-  <button class="ver" id="verBtn" title="Check for updates"><b>v2.2.2</b><span>Check for updates</span></button>
+  <button class="ver" id="verBtn" title="Check for updates"><b>v2.2.3</b><span>Check for updates</span></button>
   <span class="st" id="st"><i></i><span>Saving in this browser</span></span>
   <button class="acct" id="acct" hidden></button>
   <div class="vt" role="group" aria-label="View"><button data-v="edit">Edit</button><button data-v="prev">Invoice</button></div>
@@ -668,7 +670,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 </style>
 <div id="gate" hidden><i class="blob b1"></i><i class="blob b2"></i><div class="gbox"><div class="glogo"><img id="gLogo" alt="Lalitha Event Decors"></div><h1>Lalitha Billing</h1><p>Sign in to keep your bills, settings and designs the same on every phone and computer.</p><button class="gbtn" id="gIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button><button class="glink" id="gOut" hidden>Sign out and use another account</button><p class="gsm" id="gMsg"></p></div></div>
 <nav class="bnav" aria-label="Main"><a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#bills" data-nav="bills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Bills</a><a href="#bill" data-new="1" class="bnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>New</a><a href="#design" data-nav="design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/></svg>Design</a><a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</a></nav>
-<footer class="mfoot"><span>Lalitha Billing · version 2.2.2</span><button class="btn sm" id="verBtn2">Check for updates</button></footer>
+<footer class="mfoot"><span>Lalitha Billing · version 2.2.3</span><button class="btn sm" id="verBtn2">Check for updates</button></footer>
 <div id="ov"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8a4c"/><stop offset="1" stop-color="#5fd394"/></linearGradient></defs></svg>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -809,7 +811,8 @@ const logoSrc=()=>{const b=S.biz;if(b.logo&&/^data:image\//.test(b.logo))return 
 const wmSrc=()=>S.biz.wm&&/^data:image\//.test(S.biz.wm)?S.biz.wm:WM4;
 const sigOk=()=>/^data:image\//.test(S.biz.sign||'');
 
-const S={biz:mergeBiz(ls.get('lb.biz')),inv:ls.get('lb.draft')||sampleInv()};
+const blankInv=()=>({id:uid(),no:'',date:today(),eventDate:'',work:'',client:{name:'',mobile:'',addr:'',gst:''},extra:[],items:[{p:'',qty:'',units:'',rate:'',days:'',amt:''}],tax:'split',rate:'18',round:true,incl:false,adv:'',words:'',theme:'classic',hand:true,colors:{},signed:true,status:'draft'});
+const S={biz:mergeBiz(ls.get('lb.biz')),inv:ls.get('lb.draft')||blankInv()};
 let INVS=ls.get('lb.invs')||[];
 let dirty=false;
 
@@ -1047,7 +1050,7 @@ async function connected(){let to;const timer=new Promise((_,rj)=>to=setTimeout(
  const localOnly=INVS.filter(x=>!ids.has(x.id));for(const x of localOnly){try{await iCol().doc(x.id).set({inv:x})}catch(e){}}
  if(localOnly.length&&MODE==='fb')toast(`${localOnly.length} bill${localOnly.length===1?'':'s'} from this device added to your account`);
  INVS=[...remote,...localOnly].sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));ls.set('lb.invs',INVS);
- PER=mkRange(S.biz.set.period||'curFY');fill();refresh();live()}
+ if(!INVS.some(x=>x.id===S.inv.id)&&!dirty&&!(S.inv.client.name||'').trim()&&!S.inv.items.some(i=>itemAmt(i)>0||(i.p||'').trim()))S.inv=freshInv();PER=mkRange(S.biz.set.period||'curFY');fill();refresh();live()}
 const typing=()=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)};
 function live(){UNSUB.forEach(f=>{try{f()}catch(e){}});UNSUB=[];
  try{const u=iCol().onSnapshot(s=>{if(s.metadata&&s.metadata.hasPendingWrites)return;const L=s.docs.map(d=>clone(d.data().inv||{})).filter(x=>x.id).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
@@ -1069,7 +1072,7 @@ const fbCfg=()=>FIREBASE_CONFIG||ls.get('lb.fb');
 function parseCfg(t){const o={};['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'].forEach(k=>{const m=new RegExp(k+`["']?\\s*:\\s*["']([^"']+)["']`).exec(t||'');if(m)o[k]=m[1]});return o.apiKey&&o.projectId&&o.authDomain&&o.appId?o:null}
 const authMsg=e=>e&&e.code==='auth/unauthorized-domain'?`This website (${location.hostname}) is not allowed yet. In Firebase, add it under Authentication → Settings → Authorized domains.`:e&&e.code==='auth/network-request-failed'?'No internet connection. Try again when you are online.':'Sign-in did not finish: '+((e&&(e.message||e.code))||'unknown error');
 function showGate(m){$('#gLogo').src=logoSrc()||LOGO;$('#gMsg').textContent=m||'';$('#gIn').hidden=!!USER;$('#gOut').hidden=!USER;$('#gate').hidden=false}
-function wipeLocal(){INVS=[];ls.set('lb.invs',[]);ls.set('lb.draft',null);ls.set('lb.biz',null);S.biz=mergeBiz(null);S.inv=normInv(sampleInv());fill();refresh()}
+function wipeLocal(){INVS=[];ls.set('lb.invs',[]);ls.set('lb.draft',null);ls.set('lb.biz',null);S.biz=mergeBiz(null);S.inv=freshInv();fill();refresh()}
 function noAccess(){UNSUB.forEach(f=>{try{f()}catch(e){}});UNSUB=[];REMOTE=false;setStatus(false);wipeLocal();showGate(`${myEmail()} does not have access to Lalitha Billing. Ask the owner (${OWNERS[0]}) to add this email in Settings → Team access.`)}
 function hideGate(){$('#gate').hidden=true}
 async function initFirebase(){const cfg=fbCfg();if(!cfg||INCLAUDE)return;
@@ -1113,8 +1116,9 @@ function renderSync(){const c=$('#syncCard');if(!c)return;const H=`<h3><i><svg v
  <div class="row"><button class="btn p" id="fbSave">Save and sign in</button></div><p class="hint" style="margin-top:10px">Pasting here sets up this device only. Send the same block to Claude to build it into the app so every device gets Google sign-in automatically.</p>`;
  $('#cpR').onclick=async()=>{try{await navigator.clipboard.writeText(RULES);toast('Rules copied')}catch(e){toast('Select the rules and copy them')}};
  $('#fbSave').onclick=async()=>{const o=parseCfg($('#fbIn').value);if(!o)return toast('That does not look like a firebaseConfig block');ls.set('lb.fb',o);await initFirebase();renderSync();if(AUTH&&!USER)signIn()}}
-function normInv(v){const d=sampleInv();delete v.total;delete v.savedAt;return {...d,eventDate:'',signed:true,status:'final',...v,client:(c=>({...c,gst:String(c.gst||'').toUpperCase()}))({...d.client,mobile:'',...(v.client||{})}),items:v.items&&v.items.length?v.items:[blankItem()],extra:v.extra||[],colors:v.colors||{}}}
+function normInv(v){const d=blankInv();delete v.total;delete v.savedAt;return {...d,eventDate:'',signed:true,status:'final',...v,client:(c=>({...c,gst:String(c.gst||'').toUpperCase()}))({...d.client,mobile:'',...(v.client||{})}),items:v.items&&v.items.length?v.items:[blankItem()],extra:v.extra||[],colors:v.colors||{}}}
 function nextNo(preview){const st=S.biz.set,pre=st.prefix||'';const tail=s=>{const m=/(\d+)\D*$/.exec(String(s||''));return m?+m[1]:0};let n=Math.max(N(st.start,1)-1,...INVS.map(x=>tail(x.no)));if(!preview&&S.inv&&!INVS.some(x=>x.id===S.inv.id))n=Math.max(n,0);return pre+(n+1)}
+function freshInv(){const st=S.biz.set;return{...blankInv(),no:nextNo(),tax:st.tax,rate:st.rate,round:!!st.round,incl:!!st.incl,theme:st.theme,hand:st.hand==='1'||st.hand===true,signed:!!st.signDefault}}
 const recs=()=>INVS.map(x=>{const v=normInv(clone(x));return{...v,C:calc(v),savedAt:x.savedAt}});
 const finals=()=>recs().filter(r=>r.status!=='draft');
 
@@ -1294,7 +1298,7 @@ function openAuditor(){let AR=mkRange('lastMonth'),sel=new Set(),pack=null;const
 $('#audBtn').onclick=openAuditor;
 
 /* ---------- version and updates ---------- */
-const APP_VERSION='2.2.2';
+const APP_VERSION='2.2.3';
 
 const vnum=v=>String(v||'0').split('.').map(n=>parseInt(n)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
@@ -1366,7 +1370,7 @@ window.addEventListener('beforeunload',()=>ls.set('lb.draft',S.inv));
 
 {const was=S.inv.status;S.inv=normInv(S.inv);if(!was&&!INVS.some(x=>x.id===S.inv.id))S.inv.status='draft'}
 applyFonts();
-if(!ls.get('lb.draft'))$('#note').textContent='Sample bill copied from your photo: edit anything on the left.';
+{const dr=ls.get('lb.draft');if(!dr||(!INVS.some(x=>x.id===S.inv.id)&&S.inv.client.name==='Harish Jasthi'&&String(S.inv.no)==='4'&&S.inv.date==='2026-10-30'))S.inv=freshInv()}
 setStatus(false);fill();route();
 if(INCLAUDE)initRemote();else if(fbCfg()){showGate('Checking your sign-in…');initFirebase()}
 splash();if(!INCLAUDE){setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()})}
