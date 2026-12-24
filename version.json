@@ -1,10 +1,10 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "notes": [
-    "Team access: only approved Google accounts can open the app; everyone shares the same bills",
-    "New date picker with Today, This Week, Quarters, Financial Years and a calendar",
-    "Send to auditor: pick dates and bills, get one PDF and a CSV, share on WhatsApp",
-    "Signature line now reads \"Digitally Signed\"",
-    "Opening animation, version number and update alerts"
+    "Bills now have Save draft and Submit, with a confirmation step",
+    "WhatsApp and Download PDF appear after a bill is submitted; WhatsApp lets you pick any contact",
+    "Edit button for bills, and Draft / Submitted labels",
+    "Ubuntu font, with font choices for headings, sub headings and body",
+    "Smaller date picker, version and update button in the header, bottom menu on phones"
   ]
 }
