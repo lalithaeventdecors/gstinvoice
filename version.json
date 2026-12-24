@@ -1,0 +1,10 @@
+{
+  "version": "2.1.0",
+  "notes": [
+    "Team access: only approved Google accounts can open the app; everyone shares the same bills",
+    "New date picker with Today, This Week, Quarters, Financial Years and a calendar",
+    "Send to auditor: pick dates and bills, get one PDF and a CSV, share on WhatsApp",
+    "Signature line now reads \"Digitally Signed\"",
+    "Opening animation, version number and update alerts"
+  ]
+}

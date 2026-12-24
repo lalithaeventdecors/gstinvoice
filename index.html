@@ -24,6 +24,7 @@ body.nomo *,body.nomo *::before,body.nomo *::after{animation:none!important;tran
 </style>
 </head>
 <body data-page="home" data-v="edit">
+<div id="splash" aria-hidden="true"><div class="spx"><div class="pap"><i style="top:22px;width:70px;animation-delay:.35s"></i><i style="top:40px;width:110px;animation-delay:.45s"></i><i style="top:70px;width:90px;animation-delay:.55s"></i><i style="top:86px;width:115px;animation-delay:.62s"></i><i style="top:102px;width:80px;animation-delay:.7s"></i><i style="top:126px;width:105px;animation-delay:.78s"></i><b class="st">TAX INVOICE</b><b class="ru">₹ GST</b></div><img id="spLogo" alt=""><h1>Lalitha Billing</h1><p>GST tax invoice app</p><span class="vr" id="spVer"></span></div></div>
 <style>
 .bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 16px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
 .bar .lgw{background:#fff;border-radius:9px;padding:3px 7px;display:flex}
@@ -202,7 +203,7 @@ body[data-page=bill] #pg-work,body[data-page=design] #pg-work{display:grid}
       <div class="mini" id="mini"></div>
     </div>
   </section>
-  <div class="ph"><h2>Overview</h2><div class="segp" id="per" role="group" aria-label="Period"><i class="ind"></i><button data-per="m">This month</button><button data-per="lm">Last month</button><button data-per="fy" title="This financial year, April to March">This FY</button><button data-per="all">All time</button></div></div>
+  <div class="ph"><h2>Overview</h2><button class="rbtn" id="perBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span></span><i>▾</i></button></div>
   <div class="kpis" id="kpis"></div>
   <div class="grid2">
     <div class="card rise" style="--d:120ms"><div class="ch"><h3>Billed per month</h3><small>Last 12 months</small></div><div class="chart" id="chart"></div><div class="cx" id="chartX"></div></div>
@@ -239,15 +240,14 @@ table.bt2{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 </style>
 <main class="page" id="pg-bills">
 <div class="wrap">
-  <div class="ph" style="margin-top:0"><h2>Bills</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="csv">Register (CSV)</button><a class="btn sm p" href="#bill" data-new="1">+ New bill</a></div></div>
+  <div class="ph" style="margin-top:0"><h2>Bills</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="audBtn">Send to auditor</button><button class="btn sm" id="csv">Register (CSV)</button><a class="btn sm p" href="#bill" data-new="1">+ New bill</a></div></div>
   <div class="flt">
     <label>Search<input id="q" placeholder="Name, mobile, GST no., invoice no. or work" autocomplete="off"></label>
     <label>Search in<select id="qf"><option value="all">All fields</option><option value="name">Customer name</option><option value="mobile">Mobile number</option><option value="gst">GST number</option><option value="no">Invoice number</option><option value="work">Name of the work</option></select></label>
     <label>Status<select id="qs"><option value="all">All bills</option><option value="due">Balance due</option><option value="paid">Fully paid</option></select></label>
     <div class="r2">
       <label>Dates are<select id="qd"><option value="event">Event date</option><option value="bill">Bill date</option></select></label>
-      <label>From<input type="date" id="qa"></label>
-      <label>To<input type="date" id="qb"></label>
+      <label style="grid-column:span 2">Date range<button class="rbtn wide" id="qrBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>All dates</span><i>▾</i></button></label>
       <label>Sort<select id="qo"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="amt">Highest amount</option><option value="ev">Event date</option></select></label>
     </div>
   </div>
@@ -276,6 +276,13 @@ table.bt2{width:100%;border-collapse:separate;border-spacing:0;background:var(--
   <div class="ph" style="margin-top:0"><h2>Settings</h2><span class="st" id="st2"></span></div>
   <div class="sg2">
     <section class="sc rise wide" id="syncCard"></section>
+    <section class="sc rise wide" id="teamCard" hidden></section>
+    <section class="sc rise"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg></i>Auditor</h3><p>Used by "Send to auditor" on the Bills page.</p>
+      <div class="g2"><label class="f">Auditor name<input data-k="biz.set.audName" placeholder="e.g. Rao &amp; Co."></label><label class="f">Auditor WhatsApp number<input data-k="biz.set.audNo" inputmode="tel" placeholder="10-digit mobile"></label></div>
+    </section>
+    <section class="sc rise"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></i>App version</h3><p id="verLine"></p>
+      <div class="row"><button class="btn" id="chkUp">Check for updates</button></div>
+    </section>
     <section class="sc rise"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></i>Bill numbering</h3><p>How new bill numbers are made.</p>
       <div class="g2"><label class="f">Prefix<input data-k="biz.set.prefix" placeholder="e.g. LED/26-27/"></label><label class="f">Start counting from<input data-k="biz.set.start" inputmode="numeric"></label></div>
       <div class="prev">Next new bill will be <b id="nxt"></b></div>
@@ -287,10 +294,10 @@ table.bt2{width:100%;border-collapse:separate;border-spacing:0;background:var(--
     </section>
     <section class="sc rise wide" style="--d:120ms"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17c3-1 4-6 6-6s1 5 3 5 3-4 5-4 2 3 4 3"/><path d="M3 21h18"/></svg></i>Digital signature</h3><p>Draw your signature with a finger, mouse or pen, or upload a scanned one. It prints above "Signature" on every bill you sign.</p>
       <div class="sg2"><div><div class="sigbox sigPrev"></div><div class="row"><button class="btn" data-sig="draw">Draw signature</button><label class="btn">Upload signature<input type="file" accept="image/*" data-sig="up" hidden></label><button class="btn danger" data-sig="rm">Remove</button></div></div>
-      <div><label class="f">Signed by (name)<input data-k="biz.set.signName" placeholder="e.g. Kanth, Proprietor"></label><label class="ck"><input type="checkbox" data-k="biz.set.stamp"> Print "Digitally signed by … on date" under the signature</label><label class="ck"><input type="checkbox" data-k="biz.set.signDefault"> Sign new bills automatically</label></div></div>
+      <div><label class="ck"><input type="checkbox" data-k="biz.set.stamp"> Print "Digitally Signed" under the signature</label><label class="ck"><input type="checkbox" data-k="biz.set.signDefault"> Sign new bills automatically</label></div></div>
     </section>
     <section class="sc rise" style="--d:180ms"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>Dashboard and screen</h3><p>How the app opens and moves.</p>
-      <label class="f">Dashboard opens on<select data-k="biz.set.period"><option value="m">This month</option><option value="lm">Last month</option><option value="fy">This financial year</option><option value="all">All time</option></select></label>
+      <label class="f">Dashboard opens on<select data-k="biz.set.period"><option value="thisMonth">This month</option><option value="lastMonth">Last month</option><option value="thisQuarter">This quarter</option><option value="curFY">Current financial year</option><option value="all">All dates</option></select></label>
       <label class="ck"><input type="checkbox" data-k="biz.set.motion"> Smooth animations and effects</label>
     </section>
     <section class="sc rise" style="--d:220ms"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></i>PDF</h3><p>Sharper PDFs are larger files.</p>
@@ -557,7 +564,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .sh .sgr img{max-height:52px;max-width:200px;display:block;margin:4px 0 0 auto}
 .sh .sgr .sp{height:40px}
 
-.sh .dsgn{font-size:9.5px;line-height:1.3;color:var(--acc);margin-top:2px}
+.sh .dsgn{font-size:10.5px;line-height:1.3;color:var(--acc);margin-top:2px;font-weight:600;letter-spacing:.3px}
 .mask{position:fixed;inset:0;background:rgba(20,10,5,.5);display:grid;place-items:center;z-index:50;padding:16px;animation:fade .2s ease both}
 @keyframes fade{from{opacity:0}}
 .dlg{background:var(--panel);border-radius:18px;padding:20px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pop .28s cubic-bezier(.2,.8,.2,1) both}
@@ -567,12 +574,66 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .dlg p{margin:0 0 16px}
 .dlg .row{justify-content:flex-end}
 #spc{width:100%;aspect-ratio:3/1;background:#fff;border:1.5px solid var(--bd);border-radius:12px;touch-action:none;cursor:crosshair;display:block;background-image:linear-gradient(transparent calc(78% - 1px),#d9cfc4 calc(78% - 1px),#d9cfc4 78%,transparent 78%)}
+#splash{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#d0101a,#7d0007 75%);color:#fff;transition:opacity .5s ease,visibility .5s}
+#splash.out{opacity:0;visibility:hidden}
+.spx{text-align:center;display:grid;justify-items:center;gap:6px}
+.spx .pap{width:150px;height:200px;background:#fff8e8;border-radius:8px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:papIn .7s cubic-bezier(.2,.9,.2,1.1) both;overflow:hidden;margin-bottom:18px}
+@keyframes papIn{from{transform:translateY(40px) rotate(-6deg);opacity:0}}
+.spx .pap i{position:absolute;left:16px;height:7px;border-radius:4px;background:#e7d8c3;transform-origin:left;animation:ln .45s ease both}
+@keyframes ln{from{transform:scaleX(0)}}
+.spx .pap .st{position:absolute;right:-6px;top:58px;border:3px solid #d40d14;color:#d40d14;font:800 15px/1 'Poppins',sans-serif;letter-spacing:1px;padding:7px 9px;border-radius:6px;transform:rotate(-14deg);animation:stamp .5s cubic-bezier(.2,1.6,.4,1) 1s both;background:rgba(255,255,255,.6)}
+@keyframes stamp{from{transform:rotate(-14deg) scale(2.6);opacity:0}}
+.spx .pap .ru{position:absolute;left:16px;bottom:16px;font:700 22px 'Poppins',sans-serif;color:#2a1d17;animation:fade .4s ease 1.3s both}
+.spx img{height:56px;background:#fff;border-radius:12px;padding:6px 12px;animation:rise .5s ease .5s both}
+.spx h1{margin:10px 0 0;font-size:28px;animation:rise .5s ease .65s both}
+.spx p{margin:0;opacity:.85;font-size:15px;animation:rise .5s ease .8s both}
+.spx .vr{font-size:12px;opacity:.6;margin-top:6px;animation:fade .4s ease 1s both}
+.rbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--fld);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:border-color .2s,box-shadow .2s;color:var(--ink)}
+.rbtn:hover{border-color:var(--red)}.rbtn i{font-style:normal;color:var(--mut);font-size:12px}
+.rbtn.wide{width:100%;margin-top:4px;justify-content:flex-start}.rbtn.wide i{margin-left:auto}
+.dpk{position:fixed;z-index:65;background:var(--panel);border:2px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);display:grid;grid-template-columns:230px minmax(0,1fr);max-width:calc(100vw - 16px);width:680px;animation:pop .25s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
+.dpk .ps{padding:14px;border-right:1px solid var(--bd);display:grid;gap:8px;align-content:start;max-height:80vh;overflow:auto}
+.dpk .ps button{min-height:42px;text-align:left;padding:0 14px;border:2px solid var(--ink);border-radius:6px;background:var(--panel);box-shadow:3px 3px 0 var(--ink);font-size:15px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.dpk .ps button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.dpk .ps button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red);box-shadow:3px 3px 0 #7d0007}
+.dpk .cal{padding:14px 16px;display:flex;flex-direction:column}
+.dpk .ch2{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:10px}
+.dpk .ch2 button{width:42px;height:42px;border:2px solid var(--ink);border-radius:6px;background:var(--panel);box-shadow:3px 3px 0 var(--ink);font-size:18px;cursor:pointer}
+.dpk .ch2 select{min-height:42px;border:0;border-bottom:2px solid var(--ink);background:var(--soft);font-weight:700;font-size:17px;padding:0 8px;border-radius:4px 4px 0 0}
+.dpk .gd{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px 0}
+.dpk .gd span{font-size:13px;color:var(--mut);padding:6px 0}
+.dpk .gd button{height:40px;border:0;background:none;font-size:15px;cursor:pointer;border-radius:8px;position:relative;transition:background .15s}
+.dpk .gd button:hover{background:var(--soft)}
+.dpk .gd button.o{color:var(--mut);opacity:.45}
+.dpk .gd button.td::after{content:'';position:absolute;left:30%;right:30%;bottom:4px;height:3px;border-radius:2px;background:var(--ink)}
+.dpk .gd button.in{background:light-dark(#fde5e3,#3a1c1a);border-radius:0}
+.dpk .gd button.e{background:var(--red);color:#fff;border-radius:8px}
+.dpk .ft2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.dpk .ft2 button{border:0;background:none;color:var(--red);font-weight:600;cursor:pointer;font-size:14px;min-height:40px}
+@media(max-width:640px){.dpk{grid-template-columns:1fr;left:8px!important;right:8px;width:auto;top:auto!important;bottom:8px;max-height:88vh;overflow:auto}.dpk .ps{grid-template-columns:1fr 1fr;border-right:0;border-bottom:1px solid var(--bd);max-height:none}.dpk .ps button{font-size:13.5px;padding:0 10px}}
+.aud{position:fixed;inset:0;z-index:55;background:rgba(20,10,5,.5);display:grid;place-items:center;padding:12px;animation:fade .2s ease both}
+.aud .box{background:var(--panel);border-radius:20px;width:min(760px,100%);max-height:94vh;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pop .3s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
+.aud .hd2{padding:18px 20px 10px;border-bottom:1px solid var(--bd)}
+.aud .hd2 h3{margin:0 0 10px;font-size:18px}
+.aud .bd2{overflow:auto;padding:8px 20px}
+.aud .rw{display:grid;grid-template-columns:28px 1fr auto;gap:2px 10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--bd);cursor:pointer}
+.aud .rw input{width:20px;height:20px;accent-color:var(--red)}
+.aud .rw .m{font-size:12.5px;color:var(--mut)}
+.aud .rw b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.aud .ft3{padding:14px 20px;border-top:1px solid var(--bd);display:grid;gap:10px}
+.aud .tots{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13.5px;color:var(--mut)}.aud .tots b{color:var(--ink)}
+.prog{height:8px;border-radius:5px;background:var(--soft);overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b0000a,#ef3b2d);transition:width .3s}
+.upd{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:80;background:var(--panel);border:1px solid var(--bd);border-left:5px solid var(--gold);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:14px 16px;width:min(440px,calc(100vw - 20px));animation:drop .45s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes drop{from{transform:translate(-50%,-30px);opacity:0}}
+.upd h4{margin:0 0 4px;font-size:16px}.upd ul{margin:6px 0 10px;padding-left:18px;font-size:13.5px;color:var(--mut)}
+.team li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:14px}.team li span{margin-right:auto;overflow-wrap:anywhere}
+.team{list-style:none;margin:0 0 12px;padding:0}
 #printArea{display:none}
 @media print{@page{size:A4;margin:0}body>*{display:none!important}body>#printArea{display:block!important}#printArea .sh{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:page}html,body{background:#fff!important;margin:0}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,0);background:#2a1d17;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:60;max-width:90vw;transition:opacity .3s,transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.hide{opacity:0;transform:translate(-50%,12px)}
 </style>
-<div id="gate" hidden><i class="blob b1"></i><i class="blob b2"></i><div class="gbox"><div class="glogo"><img id="gLogo" alt="Lalitha Event Decors"></div><h1>Lalitha Billing</h1><p>Sign in to keep your bills, settings and designs the same on every phone and computer.</p><button class="gbtn" id="gIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button><button class="glink" id="gSkip">Use without signing in (this device only)</button><p class="gsm" id="gMsg"></p></div></div>
+<div id="gate" hidden><i class="blob b1"></i><i class="blob b2"></i><div class="gbox"><div class="glogo"><img id="gLogo" alt="Lalitha Event Decors"></div><h1>Lalitha Billing</h1><p>Sign in to keep your bills, settings and designs the same on every phone and computer.</p><button class="gbtn" id="gIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button><button class="glink" id="gOut" hidden>Sign out and use another account</button><p class="gsm" id="gMsg"></p></div></div>
 <div id="ov"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8a4c"/><stop offset="1" stop-color="#5fd394"/></linearGradient></defs></svg>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -705,10 +766,10 @@ TH.push(
 /* ---------- data ---------- */
 const LBL=[['gstin','GSTIN'],['mob','Mobile'],['email','Email'],['bill','Billing Address'],['name','Name'],['addr','Address'],['cmob','Mobile'],['cgstl','GST/PAN No.'],['no','Invoice No.'],['date','Invoice Date'],['work','Name of the Work'],['edate','Event Date'],['sl','Sl. No.'],['part','Particulars'],['qty','Qty'],['units','Units'],['rate','RATE/ day'],['days','No of days'],['amt','Amount (Rs)'],['bank','BANK DETAILS'],['bname','Bank name'],['acname','Name'],['acno','Account number'],['branch','Branch'],['ifsc','IFSC'],['upi','UPI'],['sub','SUB TOTAL'],['cgst','Add CGST'],['sgst','Add SGST'],['igst','Add IGST'],['ro','Round off'],['grand','Grand Total'],['adv','Advance'],['bal','Balance'],['words','Amount in words']];
 const SHOW=[['gstin','GSTIN line',1],['svc','Services strip',1],['cmob','Customer mobile row',1],['cgst','Customer GST / PAN row',1],['edate','Event date row',1],['units','Units column',1],['rate','Rate/day column',1],['days','No of days column',1],['bank','Bank details',1],['ro','Round-off row',0],['terms','Terms or note',1]];
-const defSet=()=>({prefix:'',start:'1',tax:'split',rate:'18',round:true,theme:'classic',hand:'1',signName:'',stamp:false,signDefault:true,period:'fy',motion:true,pdfq:'4',fileStart:'Invoice',waMsg:'Namaste {name},\n\nThank you for choosing {business}. Here is your bill no. {no} dated {date} for {work}.\n\nGrand total: {total}\nAdvance received: {advance}\nBalance: {balance}\n\nRegards,\n{business}'});
+const defSet=()=>({prefix:'',start:'1',tax:'split',rate:'18',round:true,theme:'classic',hand:'1',signName:'',stamp:false,signDefault:true,period:'curFY',motion:true,audName:'',audNo:'',pdfq:'4',fileStart:'Invoice',waMsg:'Namaste {name},\n\nThank you for choosing {business}. Here is your bill no. {no} dated {date} for {work}.\n\nGrand total: {total}\nAdvance received: {advance}\nBalance: {balance}\n\nRegards,\n{business}'});
 const defBiz=()=>({name:'Lalitha',mark:'®',tagline:'Event Decors',since:'SINCE 1985',title:'TAX INVOICE',gstin:'37CKVPB6020N1ZQ',address:'# 10-9-5, High School Road,\nGajuwaka, Visakhapatnam - 530 026',mobile:'8686612186, 9949069490',email:'lalithaeventdecors@gmail.com',services:'Stage Events, Pandal, Lighting, Flower Decoration, Generators',presets:'Stage decoration, Pandal, Flower decoration, Floral backdrop, Entrance arch, Cloth draping, Lighting, Generator, Chairs, Design flex, Transport',bank:{bank:'HDFC',acname:'Lalitha Event Decors',acno:'50200101975960',branch:'Kurmannapalem',ifsc:'HDFC0006302',upi:''},signFor:'For LALITHA EVENT DECORS',signLabel:'Signature',terms:'',logo:'',noLogo:false,sign:'',wm:'',wmOn:true,wmSize:62,wmOp:7,lbl:Object.fromEntries(LBL),show:Object.fromEntries(SHOW.map(s=>[s[0],!!s[2]])),design:{els:{},free:[]},set:defSet()});
 const sampleInv=()=>({id:uid(),no:'4',date:'2026-10-30',eventDate:'',work:'House warming',client:{name:'Harish Jasthi',mobile:'',addr:'Touch Stone Towers,\nKurmannapalem',gst:''},extra:[],items:[{p:'Supply of Design flex, Chairs, Floral Backdrop, Lighting, Transport',qty:'LS',units:'',rate:'',days:'',amt:'50847.46'}],tax:'split',rate:'18',round:true,adv:'60000',words:'',theme:'classic',hand:true,colors:{},signed:true});
-function mergeBiz(b){const d=defBiz();b=b||{};const m={...d,...b,bank:{...d.bank,...(b.bank||{})},lbl:{...d.lbl,...(b.lbl||{})},show:{...d.show,...(b.show||{})},set:{...d.set,...(b.set||{})}};if(N(m.set.pdfq)<3)m.set.pdfq='4';m.design={els:{...((b.design||{}).els||{})},free:[...((b.design||{}).free||[])]};return m}
+function mergeBiz(b){const d=defBiz();b=b||{};const m={...d,...b,bank:{...d.bank,...(b.bank||{})},lbl:{...d.lbl,...(b.lbl||{})},show:{...d.show,...(b.show||{})},set:{...d.set,...(b.set||{})}};if(N(m.set.pdfq)<3)m.set.pdfq='4';if(!m.set.stampV2){m.set.stamp=true;m.set.stampV2=true}m.set.period=({m:'thisMonth',lm:'lastMonth',fy:'curFY'})[m.set.period]||m.set.period;m.design={els:{...((b.design||{}).els||{})},free:[...((b.design||{}).free||[])]};return m}
 const logoSrc=()=>{const b=S.biz;if(b.logo&&/^data:image\//.test(b.logo))return b.logo;return b.noLogo?'':LOGO};
 const wmSrc=()=>S.biz.wm&&/^data:image\//.test(S.biz.wm)?S.biz.wm:WM4;
 const sigOk=()=>/^data:image\//.test(S.biz.sign||'');
@@ -759,7 +820,7 @@ function sheetHTML(u,themeId,plain,design){
  const words=(v.words||'').trim()||inWords(C.grand);
  const signed=v.signed!==false&&sigOk();
  const sig=signed?`<img src="${b.sign}" alt="">`:'<div class="sp"></div>';
- const stamp=signed&&b.set.stamp?`<div class="dsgn">Digitally signed by ${esc(b.set.signName||b.bank.acname)}<br>on ${dmy(v.date)}</div>`:'';
+ const stamp=signed&&b.set.stamp?`<div class="dsgn">Digitally Signed</div>`:'';
  let wm='';if(b.wmOn){const wd=D.els.wm||{},sz=W*N(b.wmSize,62)/100*N(wd.s,100)/100;wm=`<img src="${wmSrc()}" alt="" ${A('wm','wm',`left:${R((W-sz)/2+N(wd.dx))}px;top:${R(H*.53-sz/2+N(wd.dy))}px;width:${R(sz)}px;height:${R(sz)}px;opacity:${N(b.wmOp,7)/100};`)}>`}
  const fr=z=>`<div class="fr" style="z-index:${z==='back'?1:4}">${D.free.map((f,i)=>(f.z||'front')===z?freeHTML(f,i,design):'').join('')}</div>`;
  const xr=(v.extra||[]).filter(x=>x.k||x.v).map(x=>`<div class="kv"><span>${esc(x.k)}</span><span>:</span>${V(x.v)}</div>`).join('');
@@ -799,7 +860,7 @@ function renderHand(){$$('#hand button').forEach(b=>b.setAttribute('aria-pressed
 function renderColors(){const t=thOf(S.inv.theme),c=S.inv.colors||{};$$('[data-c]').forEach(el=>{const d={acc:t.acc,line:t.line,paper:t.ph,val:t.val}[el.dataset.c];el.value=c[el.dataset.c]||d})}
 function renderCusts(){const m=new Map();INVS.forEach(x=>{const n=(x.client&&x.client.name||'').trim();if(n&&!m.has(n))m.set(n,x.client)});$('#custs').innerHTML=[...m.keys()].slice(0,200).map(n=>`<option value="${esc(n)}">`).join('')}
 function renderSum(){const C=calc(),v=S.inv,r=num(v.rate);$('#sum').innerHTML=`<div><span>Sub total</span><span>₹ ${fmt(C.sub)}</span></div>${v.tax!=='none'?`<div><span>GST ${pct(r)}</span><span>₹ ${fmt(C.t1+C.t2)}</span></div>`:''}${Math.abs(C.ro)>=.005?`<div><span>Round off</span><span>${fmt(C.ro)}</span></div>`:''}<div><b>Grand total</b><b>₹ ${fmt(C.grand)}</b></div><div><span>Balance due</span><span>₹ ${fmt(C.bal)}</span></div>`;$('#wordsIn').placeholder=inWords(C.grand)}
-function renderSettings(){renderSync();const st=$('#setTheme');if(!st.options.length)st.innerHTML=TH.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');$$('#pg-settings [data-k]').forEach(el=>{if(el===document.activeElement)return;const v=getP(el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});if(!st.options.length)st.innerHTML=TH.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');st.value=S.biz.set.theme;$('#nxt').textContent=nextNo(true);
+function renderSettings(){renderSync();renderTeam();$('#verLine').innerHTML=`You are on version <b>${APP_VERSION}</b>${INCLAUDE?'. The Claude copy always opens the newest version.':'.'}`;const st=$('#setTheme');if(!st.options.length)st.innerHTML=TH.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');$$('#pg-settings [data-k]').forEach(el=>{if(el===document.activeElement)return;const v=getP(el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});if(!st.options.length)st.innerHTML=TH.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');st.value=S.biz.set.theme;$('#nxt').textContent=nextNo(true);
  $('#dataLine').textContent=`${INVS.length} saved bill${INVS.length===1?'':'s'}. ${REMOTE?'Stored in your Claude account, so they show on your other devices too.':'Stored in this browser only. Download a backup now and then.'}`;
  document.body.classList.toggle('nomo',!S.biz.set.motion)}
 
@@ -925,8 +986,11 @@ let tT=0;function toast(m){let t=$('.toast');if(!t){t=document.createElement('di
 
 /* ---------- storage: Claude account when available, else this browser ---------- */
 let DB=null,UID=null,REMOTE=false,MODE='local',FS=null,AUTH=null,USER=null,UNSUB=[],bizPending=false;
-const pDoc=()=>MODE==='fb'?FS.collection('users').doc(UID):DB.collection('data/users/'+UID).doc('profile');
-const iCol=()=>MODE==='fb'?FS.collection('users').doc(UID).collection('invoices'):DB.collection('data/users/'+UID+'/lists/invoices');
+const SHOP='lalitha',OWNERS=['lalithaeventdecors@gmail.com'];
+const pDoc=()=>MODE==='fb'?FS.doc(`shops/${SHOP}/config/profile`):DB.collection('data/users/'+UID).doc('profile');
+const iCol=()=>MODE==='fb'?FS.collection(`shops/${SHOP}/invoices`):DB.collection('data/users/'+UID+'/lists/invoices');
+const aDoc=()=>FS.doc(`shops/${SHOP}/config/access`);
+let ACCESS={emails:[]};const myEmail=()=>(USER&&USER.email||'').toLowerCase();const isOwner=()=>OWNERS.includes(myEmail());
 function setStatus(cloud){const t=!cloud?'Saving in this browser':MODE==='fb'?'Synced with Google':'Synced to your Claude account';[$('#st'),$('#st2')].forEach(s=>{s.classList.add('st');s.classList.toggle('ok',cloud);s.innerHTML=`<i></i><span>${t}</span>`});renderAcct();if(PAGE==='settings')renderSync()}
 async function saveBiz(){ls.set('lb.biz',S.biz);if(REMOTE)try{await pDoc().set({biz:clone(S.biz)})}catch(e){toast('Could not reach your account; kept in this browser')}bizPending=false}
 const recOf=v=>({...clone(v),total:calc(v).grand,savedAt:Date.now()});
@@ -941,7 +1005,7 @@ async function connected(){let to;const timer=new Promise((_,rj)=>to=setTimeout(
  const localOnly=INVS.filter(x=>!ids.has(x.id));for(const x of localOnly){try{await iCol().doc(x.id).set({inv:x})}catch(e){}}
  if(localOnly.length&&MODE==='fb')toast(`${localOnly.length} bill${localOnly.length===1?'':'s'} from this device added to your account`);
  INVS=[...remote,...localOnly].sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));ls.set('lb.invs',INVS);
- PER=S.biz.set.period||PER;fill();refresh();live()}
+ PER=mkRange(S.biz.set.period||'curFY');fill();refresh();live()}
 const typing=()=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)};
 function live(){UNSUB.forEach(f=>{try{f()}catch(e){}});UNSUB=[];
  try{const u=iCol().onSnapshot(s=>{if(s.metadata&&s.metadata.hasPendingWrites)return;const L=s.docs.map(d=>clone(d.data().inv||{})).filter(x=>x.id).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
@@ -962,20 +1026,27 @@ const FBV='10.12.2',FBJS=['app','auth','firestore'].map(n=>`https://www.gstatic.
 const fbCfg=()=>FIREBASE_CONFIG||ls.get('lb.fb');
 function parseCfg(t){const o={};['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'].forEach(k=>{const m=new RegExp(k+`["']?\\s*:\\s*["']([^"']+)["']`).exec(t||'');if(m)o[k]=m[1]});return o.apiKey&&o.projectId&&o.authDomain&&o.appId?o:null}
 const authMsg=e=>e&&e.code==='auth/unauthorized-domain'?`This website (${location.hostname}) is not allowed yet. In Firebase, add it under Authentication → Settings → Authorized domains.`:e&&e.code==='auth/network-request-failed'?'No internet connection. Try again when you are online.':'Sign-in did not finish: '+((e&&(e.message||e.code))||'unknown error');
-function showGate(m){$('#gLogo').src=logoSrc()||LOGO;$('#gMsg').textContent=m||'';$('#gate').hidden=false}
+function showGate(m){$('#gLogo').src=logoSrc()||LOGO;$('#gMsg').textContent=m||'';$('#gIn').hidden=!!USER;$('#gOut').hidden=!USER;$('#gate').hidden=false}
+function wipeLocal(){INVS=[];ls.set('lb.invs',[]);ls.set('lb.draft',null);ls.set('lb.biz',null);S.biz=mergeBiz(null);S.inv=normInv(sampleInv());fill();refresh()}
+function noAccess(){UNSUB.forEach(f=>{try{f()}catch(e){}});UNSUB=[];REMOTE=false;setStatus(false);wipeLocal();showGate(`${myEmail()} does not have access to Lalitha Billing. Ask the owner (${OWNERS[0]}) to add this email in Settings → Team access.`)}
 function hideGate(){$('#gate').hidden=true}
 async function initFirebase(){const cfg=fbCfg();if(!cfg||INCLAUDE)return;
  try{for(const s of FBJS)await loadJs(s);if(!firebase.apps.length)firebase.initializeApp(cfg);AUTH=firebase.auth();FS=firebase.firestore();try{await FS.enablePersistence({synchronizeTabs:true})}catch(e){}
   try{await AUTH.getRedirectResult()}catch(e){showGate(authMsg(e))}
-  AUTH.onAuthStateChanged(async u=>{USER=u;if(u){UID=u.uid;MODE='fb';ls.set('lb.skip',0);hideGate();try{await connected()}catch(e){setStatus(false);toast('Could not reach your account. Working offline for now.')}}else{UNSUB.forEach(f=>{try{f()}catch(e){}});UNSUB=[];MODE='local';REMOTE=false;setStatus(false);if(!ls.get('lb.skip'))showGate()}renderAcct()})
- }catch(e){if(!$('#gate').hidden)showGate('Could not reach Google. Check the internet connection, or use this device only for now.');else toast('Google sign-in could not start. Check the internet connection.')}}
+  AUTH.onAuthStateChanged(async u=>{USER=u;if(u){UID=u.uid;MODE='fb';showGate('Checking your access…');
+   try{const s=await aDoc().get();ACCESS=s.exists?clone(s.data()):{emails:[]};if(!s.exists&&isOwner())await aDoc().set({emails:[],updatedBy:myEmail(),updatedAt:Date.now()});}
+   catch(e){if(e&&e.code==='permission-denied'){noAccess();renderAcct();return}}
+   hideGate();try{await connected()}catch(e){if(e&&e.code==='permission-denied'){noAccess();return}setStatus(false);toast('Could not reach the shared bills. Working offline for now.')}
+   try{UNSUB.push(aDoc().onSnapshot(s=>{ACCESS=s.exists?clone(s.data()):{emails:[]};if(PAGE==='settings')renderTeam()},e=>{if(e&&e.code==='permission-denied')noAccess()}))}catch(e){}}
+  else{UNSUB.forEach(f=>{try{f()}catch(e){}});UNSUB=[];MODE='local';REMOTE=false;setStatus(false);showGate()}renderAcct()})
+ }catch(e){if(!$('#gate').hidden)showGate('Could not reach Google. Check the internet connection and reload.');else toast('Google sign-in could not start. Check the internet connection.')}}
 async function signIn(){if(!AUTH){await initFirebase();if(!AUTH)return}const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});$('#gMsg').textContent='Opening Google…';
  try{await AUTH.signInWithPopup(p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code))return AUTH.signInWithRedirect(p);$('#gMsg').textContent=e.code==='auth/popup-closed-by-user'?'':authMsg(e);if(e.code!=='auth/popup-closed-by-user')toast(authMsg(e))}}
-async function signOut(){if(!(await ask(`Sign out of ${USER&&USER.email||'your account'}? Your bills stay safe in your Google account and are removed from this device until you sign in again.`,'Sign out')))return;await AUTH.signOut();INVS=[];ls.set('lb.invs',[]);ls.set('lb.draft',null);S.biz=mergeBiz(null);ls.set('lb.biz',null);S.inv=normInv(sampleInv());fill();refresh();toast('Signed out')}
+async function signOut(){if(!(await ask(`Sign out of ${USER&&USER.email||'your account'}? Your bills stay safe in your Google account and are removed from this device until you sign in again.`,'Sign out')))return;await AUTH.signOut();wipeLocal();toast('Signed out')}
 function renderAcct(){const b=$('#acct');if(INCLAUDE||!fbCfg()){b.hidden=true;return}b.hidden=false;if(USER){const n=USER.displayName||USER.email||'?';b.className='acct';b.innerHTML=`<span class="ai">${esc(n.trim().charAt(0).toUpperCase())}</span>${esc(n.split(' ')[0])}`;b.title=USER.email||''}else{b.className='acct out';b.textContent='Sign in';b.title=''}}
 $('#acct').onclick=()=>USER?signOut():signIn();
 $('#gIn').onclick=signIn;
-$('#gSkip').onclick=()=>{ls.set('lb.skip',1);hideGate();toast('Working on this device only. Sign in from Settings any time.')};
+$('#gOut').onclick=async()=>{await AUTH.signOut();wipeLocal();showGate()};
 const RULES=`rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -987,7 +1058,7 @@ service cloud.firestore {
 function renderSync(){const c=$('#syncCard');if(!c)return;const H=`<h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 01-15.5 6.2M3 12a9 9 0 0115.5-6.2"/><path d="M21 4v5h-5M3 20v-5h5"/></svg></i>Sync and sign-in</h3>`;
  if(INCLAUDE){c.innerHTML=H+`<p>This copy runs inside Claude, so it syncs through your Claude account.</p><div class="syn"><span class="ai">✓</span><div><b>${REMOTE?'Syncing live':'Connecting…'}</b><br><span class="m">Open this page on any phone or computer signed in to the same Claude account (you can sign in to Claude with Google) and the same bills, settings and designs appear, updating as you work.</span></div></div>`;return}
  const cfg=fbCfg();
- if(cfg&&USER){c.innerHTML=H+`<div class="syn"><span class="ai">${esc((USER.displayName||USER.email||'?').charAt(0).toUpperCase())}</span><div><b>Signed in as ${esc(USER.email||USER.displayName||'')}</b><br><span class="m">Bills, settings and designs sync live to every device where you sign in with this Google account.</span></div></div><div class="row"><button class="btn" id="sOut">Sign out</button></div>`;$('#sOut').onclick=signOut;return}
+ if(cfg&&USER){c.innerHTML=H+`<div class="syn"><span class="ai">${esc((USER.displayName||USER.email||'?').charAt(0).toUpperCase())}</span><div><b>Signed in as ${esc(USER.email||USER.displayName||'')}${isOwner()?' (owner)':''}</b><br><span class="m">Bills, settings and designs are shared by everyone on the team access list and sync live to all their phones and computers.</span></div></div><div class="row"><button class="btn" id="sOut">Sign out</button></div>`;$('#sOut').onclick=signOut;return}
  if(cfg){c.innerHTML=H+`<p>Google sign-in is set up${FIREBASE_CONFIG?'':' on this device'}. Sign in to sync your bills across devices.</p><div class="row"><button class="btn p" id="sIn">Sign in with Google</button>${FIREBASE_CONFIG?'':'<button class="btn danger" id="sRm">Remove setup</button>'}</div>`;$('#sIn').onclick=signIn;const rm=$('#sRm');if(rm)rm.onclick=()=>{ls.set('lb.fb',null);location.reload()};return}
  c.innerHTML=H+`<p>Google sign-in needs a free Firebase project linked to your Google account (one time, about 10 minutes). Bills are then kept in your account and sync live to every device.</p>
  <ol class="steps"><li>Open <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a>, click <b>Create a project</b>, name it <code>lalitha-billing</code> (Analytics can be off).</li>
@@ -1007,22 +1078,54 @@ const recs=()=>INVS.map(x=>{const v=normInv(clone(x));return{...v,C:calc(v),save
 /* ---------- home ---------- */
 const noMo=()=>!S.biz.set.motion||matchMedia('(prefers-reduced-motion: reduce)').matches;
 function countUp(el,to,f){if(noMo()){el.textContent=f(to);return}const st=performance.now(),d=1100;const step=t=>{const p=Math.min(1,(t-st)/d),e=1-Math.pow(1-p,4);el.textContent=f(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-let PER=S.biz.set.period||'fy';
-function perRange(p,back=0){const d=new Date(),y=d.getFullYear(),m=d.getMonth();if(p==='m')return[ymd(new Date(y,m-back,1)),ymd(new Date(y,m-back+1,0))];if(p==='lm')return[ymd(new Date(y,m-1-back,1)),ymd(new Date(y,m-back,0))];if(p==='fy'){const fy=(m>=3?y:y-1)-back;return[`${fy}-04-01`,`${fy+1}-03-31`]}return['0000','9999']}
-const PERL={m:'billed this month',lm:'billed last month',fy:'billed this financial year',all:'billed in all'};
-const PERP={m:'last month',lm:'the month before',fy:'last year'};
+/* ---------- date ranges ---------- */
+const PRESETS=[['today','Today'],['yesterday','Yesterday'],['thisWeek','This Week'],['lastWeek','Last Week'],['thisMonth','This Month'],['lastMonth','Last Month'],['curFY','Current Financial Year'],['thisQuarter','This Quarter'],['lastQuarter','Last Quarter'],['lastFY','Last Financial Year']];
+const PNAME=Object.fromEntries(PRESETS);PNAME.all='All dates';
+function presetRange(k,base){const d=base?new Date(base+'T00:00'):new Date(),y=d.getFullYear(),m=d.getMonth(),dd=d.getDate(),D=(Y,M,X)=>ymd(new Date(Y,M,X));const fy=m>=3?y:y-1,q0=m-(m%3);
+ switch(k){case'today':return[D(y,m,dd),D(y,m,dd)];case'yesterday':return[D(y,m,dd-1),D(y,m,dd-1)];
+  case'thisWeek':{const s=dd-d.getDay();return[D(y,m,s),D(y,m,s+6)]}case'lastWeek':{const s=dd-d.getDay()-7;return[D(y,m,s),D(y,m,s+6)]}
+  case'thisMonth':return[D(y,m,1),D(y,m+1,0)];case'lastMonth':return[D(y,m-1,1),D(y,m,0)];
+  case'curFY':return[`${fy}-04-01`,`${fy+1}-03-31`];case'lastFY':return[`${fy-1}-04-01`,`${fy}-03-31`];
+  case'thisQuarter':return[D(y,q0,1),D(y,q0+3,0)];case'lastQuarter':return[D(y,q0-3,1),D(y,q0,0)];default:return['','']}}
+const PREVK={thisMonth:'lastMonth',thisQuarter:'lastQuarter',curFY:'lastFY',thisWeek:'lastWeek',today:'yesterday'};
+function prevRange(r){if(!r.from)return null;if(r.key==='lastMonth'){const d=new Date(r.from+'T00:00');return[ymd(new Date(d.getFullYear(),d.getMonth()-1,1)),ymd(new Date(d.getFullYear(),d.getMonth(),0))]}if(PREVK[r.key])return presetRange(PREVK[r.key]);const f=new Date(r.from+'T00:00'),t=new Date(r.to+'T00:00'),n=Math.round((t-f)/864e5)+1;return[ymd(new Date(f.getFullYear(),f.getMonth(),f.getDate()-n)),ymd(new Date(f.getFullYear(),f.getMonth(),f.getDate()-1))]}
+const sdate=s=>{const [Y,M,Dd]=s.split('-');return `${+Dd} ${MON[+M-1]} ${Y}`};
+function mkRange(k,from,to){if(k&&k!=='custom'){const [a,b]=presetRange(k);return{key:k,from:a,to:b,label:PNAME[k]}}if(!from)return{key:'all',from:'',to:'',label:'All dates'};return{key:'custom',from,to,label:from===to?sdate(from):`${sdate(from)} – ${sdate(to)}`}}
+const inR=(d,r)=>!r.from||(d&&d>=r.from&&d<=r.to);
+function datePicker(anchor,cur,onPick){closePicker();const el=document.createElement('div');el.className='dpk';el.setAttribute('role','dialog');el.setAttribute('aria-label','Choose dates');document.body.appendChild(el);
+ let vy,vm,start=null;{const t0=today(),b=new Date((cur&&cur.to&&cur.to<t0?cur.to:t0)+'T00:00');vy=b.getFullYear();vm=b.getMonth()}
+ const yrs=[];for(let y=new Date().getFullYear()+1;y>=2015;y--)yrs.push(y);
+ const draw=()=>{const first=new Date(vy,vm,1),sd=first.getDay(),days=[];for(let i=0;i<42;i++){const dt=new Date(vy,vm,1-sd+i);days.push(dt)}const t=today();
+  const a=start||(cur&&cur.from),b=start?null:(cur&&cur.to);
+  el.innerHTML=`<div class="ps">${PRESETS.map(([k,n])=>`<button data-pk="${k}" aria-pressed="${cur&&cur.key===k}">${n}</button>`).join('')}</div><div class="cal"><div class="ch2"><button data-nav2="-1" aria-label="Previous month">‹</button><select data-sm aria-label="Month">${MON.map((m,i)=>`<option value="${i}" ${i===vm?'selected':''}>${['January','February','March','April','May','June','July','August','September','October','November','December'][i]}</option>`).join('')}</select><select data-sy aria-label="Year">${yrs.map(y=>`<option ${y===vy?'selected':''}>${y}</option>`).join('')}</select><button data-nav2="1" aria-label="Next month">›</button></div>
+  <div class="gd">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<span>${x}</span>`).join('')}${days.map(dt=>{const s=ymd(dt);let c=dt.getMonth()!==vm?'o':'';if(s===t)c+=' td';if(a&&s===a||b&&s===b)c+=' e';else if(a&&b&&s>a&&s<b)c+=' in';return `<button class="${c}" data-d="${s}">${dt.getDate()}</button>`}).join('')}</div>
+  <div class="ft2"><span>${start?'Now tap the end date':'Tap a start date, then an end date'}</span><button data-all>Show all dates</button></div></div>`};
+ const place=()=>{const r=anchor.getBoundingClientRect(),w=Math.min(680,innerWidth-16);let l=Math.min(r.left,innerWidth-w-8),t=r.bottom+8;if(t+520>innerHeight)t=Math.max(8,innerHeight-528);el.style.left=Math.max(8,l)+'px';el.style.top=t+'px'};
+ draw();place();
+ el.addEventListener('click',e=>{const t=e.target;e.stopPropagation();
+  if(t.dataset.pk){onPick(mkRange(t.dataset.pk));closePicker();return}
+  if(t.dataset.nav2){vm+=+t.dataset.nav2;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}draw();return}
+  if(t.hasAttribute('data-all')){onPick(mkRange('all'));closePicker();return}
+  if(t.dataset.d){const s=t.dataset.d;if(!start){start=s;draw()}else{const [x,y2]=s<start?[s,start]:[start,s];onPick(mkRange('custom',x,y2));closePicker()}}});
+ el.addEventListener('change',e=>{if(e.target.hasAttribute('data-sm'))vm=+e.target.value;if(e.target.hasAttribute('data-sy'))vy=+e.target.value;draw()});
+ setTimeout(()=>document.addEventListener('click',outPick),0);PICK=el}
+let PICK=null;function outPick(e){if(PICK&&!PICK.contains(e.target))closePicker()}
+function closePicker(){if(PICK){PICK.remove();PICK=null}document.removeEventListener('click',outPick)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePicker()});
+let PER=mkRange(S.biz.set.period||'curFY');
+function setPerBtn(){$('#perBtn span').textContent=PER.label}
+$('#perBtn').onclick=e=>{e.stopPropagation();datePicker($('#perBtn'),PER,r=>{PER=r;renderHome()})};
 const AVC=['#d40d14','#e08a00','#7b6bb0','#1f8a4c','#2a86c5','#a3121c','#c9472f'];
 const ICO={bill:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',gst:'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',in:'<path d="M3 7h18v12H3z"/><path d="M16 13h2M3 10h18"/>',due:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'};
-function movePer(){const seg=$('#per'),b=seg.querySelector(`[data-per="${PER}"]`);seg.querySelectorAll('[data-per]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const ind=seg.querySelector('.ind');if(b){ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px'}}
-function renderHome(){const hr=new Date().getHours();$('#greet').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+', Lalitha Event Decors';$('#today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});movePer();
- const all=recs(),[a,b]=perRange(PER),P=all.filter(r=>r.date>=a&&r.date<=b);
+function renderHome(){const hr=new Date().getHours();$('#greet').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+', Lalitha Event Decors';$('#today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});setPerBtn();
+ const all=recs(),P=all.filter(r=>inR(r.date,PER));
  const agg=L=>({billed:L.reduce((s,r)=>s+r.C.grand,0),gst:L.reduce((s,r)=>s+r.C.t1+r.C.t2,0),inn:L.reduce((s,r)=>s+Math.min(r.C.adv,r.C.grand),0),n:L.length});
- const cur=agg(P);let prev=null;if(PER!=='all'){const [pa,pb]=perRange(PER,PER==='fy'?1:1);prev=agg(all.filter(r=>r.date>=pa&&r.date<=pb))}
+ const cur=agg(P);let prev=null;const pr=prevRange(PER);if(pr)prev=agg(all.filter(r=>r.date>=pr[0]&&r.date<=pr[1]));
  const dueAll=all.reduce((s,r)=>s+Math.max(0,r.C.bal),0),dueN=all.filter(r=>r.C.bal>.5).length;
- countUp($('#bigN'),cur.billed,inr0);$('#bigL').textContent=`${PERL[PER]} · ${cur.n} bill${cur.n===1?'':'s'}`;
+ countUp($('#bigN'),cur.billed,inr0);$('#bigL').textContent=`billed · ${PER.label.toLowerCase()} · ${cur.n} bill${cur.n===1?'':'s'}`;
  const t=today(),up=all.filter(r=>r.eventDate&&r.eventDate>=t).sort((x,y)=>x.eventDate<y.eventDate?-1:1);
  $('#mini').innerHTML=`<span>${dueN} bill${dueN===1?'':'s'} with balance due</span>`+(up[0]?`<span>Next event ${dmy(up[0].eventDate)}: ${esc(up[0].work||'Event')}</span>`:'<span>No upcoming events</span>');
- const dl=(c,p)=>{if(!prev||PER==='all')return '<span class="dl">All time</span>';if(!p)return c?'<span class="dl up">New this period</span>':`<span class="dl">No change</span>`;const d=(c-p)/p*100;return `<span class="dl ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(0)}% vs ${PERP[PER]}</span>`};
+ const dl=(c,p)=>{if(!prev)return '<span class="dl">All dates</span>';if(!p)return c?'<span class="dl up">New this period</span>':`<span class="dl">No change</span>`;const d=(c-p)/p*100;return `<span class="dl ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(0)}% vs previous period</span>`};
  const K=[['Billed',cur.billed,'#d40d14',ICO.bill,dl(cur.billed,prev&&prev.billed)],['GST on bills',cur.gst,'#e08a00',ICO.gst,dl(cur.gst,prev&&prev.gst)],['Advance received',cur.inn,'#1f8a4c',ICO.in,dl(cur.inn,prev&&prev.inn)],['Balance due, all bills',dueAll,'#7b6bb0',ICO.due,`<span class="dl ${dueN?'dn':'up'}">${dueN} pending</span>`]];
  $('#kpis').innerHTML=K.map((k,i)=>`<div class="kpi rise" style="--d:${60+i*70}ms;--c:${k[2]}"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${k[3]}</svg></div><span>${k[0]}</span><b data-n="${k[1]}">₹ 0</b>${k[4]}</div>`).join('');
  $$('#kpis b[data-n]').forEach(el=>countUp(el,+el.dataset.n,inr0));
@@ -1030,7 +1133,7 @@ function renderHome(){const hr=new Date().getHours();$('#greet').textContent=(hr
  all.forEach(r=>{const m=ms.find(x=>x.k===(r.date||'').slice(0,7));if(m)m.v+=r.C.grand});const mx=Math.max(1,...ms.map(m=>m.v));
  $('#chart').innerHTML=ms.map((m,i)=>`<div class="col${i===11?' now':''}" style="--h:${m.v?Math.max(3,m.v/mx*100):0}%;--i:${i}" title="${m.l}: ${inr0(m.v)}">${m.v?`<span class="tip">${cmp(m.v)}</span>`:''}<div class="bar2"></div></div>`).join('');
  $('#chartX').innerHTML=ms.map(m=>`<span>${m.l}</span>`).join('');
- const due=Math.max(0,cur.billed-cur.inn),pc=cur.billed?Math.round(cur.inn/cur.billed*100):0,Cc=2*Math.PI*54;$('#ringP').textContent=PERL[PER].replace('billed ','');
+ const due=Math.max(0,cur.billed-cur.inn),pc=cur.billed?Math.round(cur.inn/cur.billed*100):0,Cc=2*Math.PI*54;$('#ringP').textContent=PER.label;
  $('#ring').innerHTML=`<div class="ctr"><svg viewBox="0 0 130 130"><circle class="rb" cx="65" cy="65" r="54"/><circle class="rf" cx="65" cy="65" r="54" stroke-dasharray="${R(Cc)}" stroke-dashoffset="${R(Cc)}"/></svg><b><span>${pc}%<small>collected</small></span></b></div><div class="lg2"><div><i style="background:#1f8a4c"></i>Collected<span>${inr0(cur.inn)}</span></div><div><i style="background:var(--soft);border:1px solid var(--bd)"></i>Still to collect<span>${inr0(due)}</span></div><div><i style="background:#d40d14"></i>Billed<span>${inr0(cur.billed)}</span></div></div>`;
  const rf=$('#ring .rf');requestAnimationFrame(()=>requestAnimationFrame(()=>rf.style.strokeDashoffset=R(Cc*(1-pc/100))));
  $('#upc').innerHTML=up.length?up.slice(0,5).map(r=>{const days=Math.round((new Date(r.eventDate)-new Date(t))/864e5);return `<li data-open="${esc(r.id)}" class="${days<=7?'soon':''}"><b>${esc(r.work||'Event')}</b><span class="in">${days===0?'Today':days===1?'Tomorrow':'in '+days+' days'}</span><div class="d">${dmy(r.eventDate)} · ${esc(r.client.name)}${r.client.mobile?' · '+esc(r.client.mobile):''}</div></li>`}).join(''):`<li class="empty" style="cursor:default;margin-left:-18px">No upcoming events. Add an event date to a bill and it shows here.</li>`;
@@ -1038,15 +1141,13 @@ function renderHome(){const hr=new Date().getHours();$('#greet').textContent=(hr
  $('#rec').innerHTML=rc.length?rc.map((r,i)=>`<li data-open="${esc(r.id)}"><span class="av" style="background:${AVC[(r.client.name||'?').charCodeAt(0)%AVC.length]}">${esc((r.client.name||'?').trim().charAt(0).toUpperCase()||'?')}</span><div><b>${esc(r.client.name||'No name')}</b><div class="m">#${esc(r.no)} · ${dmy(r.date)}</div></div><div class="a">${inr0(r.C.grand)}<br>${r.C.bal>.5?`<span class="pill due">${inr0(r.C.bal)} due</span>`:'<span class="pill ok">Paid</span>'}</div></li>`).join(''):`<li class="empty" style="display:block;cursor:default">No saved bills yet. Make a bill and press Save.</li>`;
  const wk=new Map();all.forEach(r=>{const w=(r.work||'Other').trim();wk.set(w,(wk.get(w)||0)+r.C.grand)});const top=[...wk].sort((x,y)=>y[1]-x[1]).slice(0,6),tm=Math.max(1,...top.map(x=>x[1]));
  $('#works').innerHTML=top.length?top.map(([w,v],i)=>`<div class="hb"><div class="t"><span>${esc(w)}</span><span>${inr0(v)}</span></div><div class="tr2"><i style="--w:${v/tm*100}%;--i:${i}"></i></div></div>`).join(''):`<div class="empty">Kinds of work are ranked here once bills are saved.</div>`}
-$('#per').addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(!b)return;PER=b.dataset.per;renderHome()});
-window.addEventListener('resize',()=>{if(PAGE==='home')movePer()});
 const goSearch=()=>{$('#q').value=$('#hq').value;location.hash='bills'};
 $('#hqGo').onclick=goSearch;$('#hq').onkeydown=e=>{if(e.key==='Enter')goSearch()};
 document.addEventListener('click',e=>{const li=e.target.closest('[data-open]');if(li&&!e.target.closest('button'))openBill(li.dataset.open)});
 
 /* ---------- bills ---------- */
 const digits=s=>String(s||'').replace(/\D/g,'');
-function renderBills(){const q=$('#q').value.trim().toLowerCase(),qf=$('#qf').value,qs=$('#qs').value,qd=$('#qd').value,qa=$('#qa').value,qb=$('#qb').value,qo=$('#qo').value;
+function renderBills(){const q=$('#q').value.trim().toLowerCase(),qf=$('#qf').value,qs=$('#qs').value,qd=$('#qd').value,qa=BR.from,qb=BR.to,qo=$('#qo').value;
  let L=recs().filter(r=>{const F={name:r.client.name,mobile:r.client.mobile,gst:r.client.gst,no:r.no,work:r.work};
   if(q){const qq=digits(q);if(qf==='mobile'){if(!qq||!digits(F.mobile).includes(qq))return false}else{const hay=(qf==='all'?[...Object.values(F),dmy(r.eventDate),dmy(r.date),r.eventDate]:[F[qf]]).join(' ').toLowerCase();if(!hay.includes(q)&&!(qf==='all'&&qq.length>=4&&digits(F.mobile).includes(qq)))return false}}
   if(qs==='due'&&!(r.C.bal>.5))return false;if(qs==='paid'&&r.C.bal>.5)return false;
@@ -1056,8 +1157,10 @@ function renderBills(){const q=$('#q').value.trim().toLowerCase(),qf=$('#qf').va
  $('#rsN').innerHTML=`<b>${L.length}</b> bill${L.length===1?'':'s'} · billed <b>${inr0(tot)}</b> · due <b>${inr0(due)}</b>`;
  const hl=s=>{const t=esc(s||'');if(!q||qf==='mobile')return t;const qe=esc(q),i=t.toLowerCase().indexOf(qe);return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+qe.length)+'</mark>'+t.slice(i+qe.length)};
  $('#btb').innerHTML=L.length?L.map((r,i)=>`<tr style="--d:${Math.min(i,12)*35}ms"><td><b>#${hl(r.no)}</b><div class="m">${dmy(r.date)}</div></td><td>${hl(r.client.name)||'<span class="m">No name</span>'}<div class="m">${hl(r.client.mobile)}${r.client.gst?' · GST '+hl(r.client.gst):''}</div></td><td>${hl(r.work)}<div class="m">${r.eventDate?'Event '+dmy(r.eventDate):''}</div></td><td class="n">${inr0(r.C.grand)}</td><td class="n">${r.C.bal>.5?`<span class="pill due">${inr0(r.C.bal)}</span>`:'<span class="pill ok">Paid</span>'}</td><td><div class="acts"><button class="btn sm" data-o="${esc(r.id)}">Open</button><button class="btn sm" data-d="${esc(r.id)}">Copy</button><button class="btn sm" data-x="${esc(r.id)}" aria-label="Delete bill ${esc(r.no)}">Delete</button></div></td></tr>`).join(''):`<tr><td colspan="6"><div class="empty">${INVS.length?'No bills match. Try fewer words or clear the filters.':'No saved bills yet. Make a bill and press Save; it is listed here.'}</div></td></tr>`}
-['#q','#qf','#qs','#qd','#qa','#qb','#qo'].forEach(s=>$(s).addEventListener('input',renderBills));
-$('#qClr').onclick=()=>{$('#q').value='';$('#qa').value='';$('#qb').value='';$('#qf').value='all';$('#qs').value='all';renderBills()};
+['#q','#qf','#qs','#qd','#qo'].forEach(s=>$(s).addEventListener('input',renderBills));
+let BR=mkRange('all');const setBR=r=>{BR=r;$('#qrBtn span').textContent=r.label;renderBills()};
+$('#qrBtn').onclick=e=>{e.stopPropagation();datePicker($('#qrBtn'),BR,setBR)};
+$('#qClr').onclick=()=>{$('#q').value='';BR=mkRange('all');$('#qrBtn span').textContent=BR.label;$('#qf').value='all';$('#qs').value='all';renderBills()};
 $('#btb').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.o)openBill(b.dataset.o);
  else if(b.dataset.d){const r=INVS.find(x=>x.id===b.dataset.d);S.inv=normInv({...clone(r),id:uid(),no:nextNo(),date:today(),eventDate:'',adv:''});dirty=true;fill();$('#billH').textContent='New bill (copy)';location.hash='bill';toast('Copied as a new bill')}
@@ -1068,6 +1171,73 @@ document.addEventListener('click',async e=>{const a=e.target.closest('[data-new]
 
 /* ---------- settings ---------- */
 $('#wipe').onclick=async()=>{if(!INVS.length)return toast('There are no saved bills');if(!(await ask(`Delete all ${INVS.length} saved bills? Download a backup first if you may need them. This can't be undone.`,'Delete all')))return;const ids=INVS.map(x=>x.id);INVS=[];ls.set('lb.invs',INVS);if(REMOTE)for(const id of ids)try{await iCol().doc(id).delete()}catch(e){}renderSettings();toast('All bills deleted')};
+
+/* ---------- team access ---------- */
+function renderTeam(){const c=$('#teamCard');if(!c)return;if(MODE!=='fb'||!USER){c.hidden=true;return}c.hidden=false;const em=(ACCESS.emails||[]);
+ c.innerHTML=`<h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></i>Team access</h3><p>Only these Google accounts can open the app and see the bills. Everyone shares the same bills, settings and designs, synced live.</p>
+ <ul class="team"><li><span><b>${esc(OWNERS[0])}</b></span><small class="pill ok">Owner</small></li>${em.map(e=>`<li><span>${esc(e)}</span>${isOwner()?`<button class="btn sm danger" data-rm="${esc(e)}">Remove</button>`:''}</li>`).join('')}</ul>
+ ${isOwner()?`<div class="row"><label class="f">Add a Google account (Gmail address)<input id="tmIn" type="email" placeholder="name@gmail.com" autocomplete="off"></label><button class="btn p" id="tmAdd">Give access</button></div>`:'<p class="hint">Only the owner can add or remove people.</p>'}`;
+ const add=$('#tmAdd');if(add)add.onclick=async()=>{const v=$('#tmIn').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return toast('Type a full email address');if(OWNERS.includes(v)||em.includes(v))return toast('Already on the list');try{await aDoc().set({emails:[...em,v],updatedBy:myEmail(),updatedAt:Date.now()});toast(v+' can now sign in')}catch(e){toast('Could not save. Check the connection.')}};
+ c.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{const v=b.dataset.rm;if(!(await ask(`Remove ${v}? They will lose access to the app and the bills straight away.`,'Remove')))return;try{await aDoc().set({emails:em.filter(x=>x!==v),updatedBy:myEmail(),updatedAt:Date.now()});toast(v+' removed')}catch(e){toast('Could not save. Check the connection.')}})}
+
+/* ---------- send to auditor ---------- */
+const CAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+async function renderBillsTo(host,rec){const save=S.inv;S.inv=normInv(clone(rec));try{host.innerHTML=sheetHTML('aud');return host.firstElementChild}finally{S.inv=save}}
+function summaryPages(list,range){const b=S.biz,rows=list.map((r,i)=>{const t=r.C;return{i:i+1,no:r.no,date:dmy(r.date),name:r.client.name||'',gst:r.client.gst||'',tx:t.sub,cg:r.tax==='split'?t.t1:0,sg:r.tax==='split'?t.t2:0,ig:r.tax==='igst'?t.t1:0,tot:t.grand}});
+ const T=rows.reduce((a,r)=>({tx:a.tx+r.tx,cg:a.cg+r.cg,sg:a.sg+r.sg,ig:a.ig+r.ig,tot:a.tot+r.tot}),{tx:0,cg:0,sg:0,ig:0,tot:0});const per=26,pages=[];
+ for(let p=0;p<Math.max(1,Math.ceil(rows.length/per));p++){const R2=rows.slice(p*per,p*per+per),last=p===Math.ceil(rows.length/per)-1||!rows.length;
+  pages.push(`<div style="width:794px;height:1123px;background:#fff;color:#1b1f24;font:12px/1.4 Poppins,sans-serif;padding:48px 44px;box-sizing:border-box"><div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #d40d14;padding-bottom:12px"><div><div style="font-size:22px;font-weight:700;color:#d40d14">${esc(b.bank.acname||'Lalitha Event Decors')}</div><div>GSTIN: ${esc(b.gstin)}</div><div style="white-space:pre-line;color:#555">${esc(b.address)}</div></div><div style="text-align:right"><div style="font-size:17px;font-weight:700">Sales register</div><div>${esc(range.label)}${range.from?`<br>${dmy(range.from)} to ${dmy(range.to)}`:''}</div><div style="color:#555">${rows.length} bills · page ${p+1}</div></div></div>
+  <table style="width:100%;border-collapse:collapse;margin-top:14px;font-size:11px"><thead><tr style="background:#f6efe6">${['#','Invoice','Date','Customer','GSTIN','Taxable','CGST','SGST','IGST','Total'].map((x,i)=>`<th style="padding:6px 5px;border-bottom:1px solid #ccc;text-align:${i>4?'right':'left'}">${x}</th>`).join('')}</tr></thead><tbody>${R2.map(r=>`<tr>${[r.i,esc(r.no),r.date,esc(r.name),esc(r.gst),fmt(r.tx),fmt(r.cg),fmt(r.sg),fmt(r.ig),fmt(r.tot)].map((x,i)=>`<td style="padding:5px;border-bottom:1px solid #eee;text-align:${i>4?'right':'left'};white-space:${i===3?'normal':'nowrap'}">${x}</td>`).join('')}</tr>`).join('')}
+  ${last?`<tr style="font-weight:700;background:#f6efe6"><td colspan="5" style="padding:7px 5px">Total</td>${[T.tx,T.cg,T.sg,T.ig,T.tot].map(x=>`<td style="padding:7px 5px;text-align:right;white-space:nowrap">${fmt(x)}</td>`).join('')}</tr>`:''}</tbody></table>
+  ${last?`<p style="margin-top:18px;color:#555">Each bill follows on the next pages.</p>`:''}</div>`)}return{pages,T}}
+async function buildAuditPack(list,range,prog){await Promise.all(LIBS.map(loadJs));try{await document.fonts.ready}catch(e){}
+ const host=document.createElement('div');host.style.cssText='position:absolute;left:-12000px;top:0;width:794px';document.body.appendChild(host);
+ const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true}),sc=isIOS?2.4:3,{pages,T}=summaryPages(list,range);let n=0,total=pages.length+list.length;
+ const add=async el=>{const cv=await html2canvas(el,{scale:sc,useCORS:true,logging:false,backgroundColor:'#ffffff',imageTimeout:0});if(n)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297,undefined,'FAST');n++;prog(n/total)};
+ try{for(const pg of pages){host.innerHTML=pg;await add(host.firstElementChild)}for(const r of list){await add(await renderBillsTo(host,r))}}finally{host.remove()}
+ return{blob:pdf.output('blob'),T}}
+function audCsv(list){const q=s=>`"${String(s??'').replace(/"/g,'""')}"`;const rows=[['Invoice no','Date','Customer','Mobile','Customer GSTIN','Work','Taxable value','CGST','SGST','IGST','Grand total','Advance','Balance'].map(q).join(',')];list.forEach(r=>{const C=r.C;rows.push([r.no,dmy(r.date),r.client.name,r.client.mobile,r.client.gst,r.work,C.sub.toFixed(2),(r.tax==='split'?C.t1:0).toFixed(2),(r.tax==='split'?C.t2:0).toFixed(2),(r.tax==='igst'?C.t1:0).toFixed(2),C.grand.toFixed(2),C.adv.toFixed(2),C.bal.toFixed(2)].map(q).join(','))});return rows.join('\n')}
+function openAuditor(){let AR=mkRange('lastMonth'),sel=new Set(),pack=null;const w=document.createElement('div');w.className='aud';document.body.appendChild(w);
+ const listIn=()=>recs().filter(r=>inR(r.date,AR)).sort((a,b)=>(a.date||'')<(b.date||'')?-1:1);
+ const draw=()=>{const L=listIn();if(!sel.size&&!w.dataset.touched)L.forEach(r=>sel.add(r.id));const S2=L.filter(r=>sel.has(r.id));const T=S2.reduce((a,r)=>({tx:a.tx+r.C.sub,g:a.g+r.C.t1+r.C.t2,t:a.t+r.C.grand}),{tx:0,g:0,t:0});const st=S.biz.set;
+  w.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-label="Send bills to auditor"><div class="hd2"><h3>Send bills to your auditor</h3><div class="row"><button class="rbtn" id="arBtn">${CAL}<span>${esc(AR.label)}</span><i>▾</i></button><label class="ck" style="margin-left:auto"><input type="checkbox" id="arAll" ${L.length&&S2.length===L.length?'checked':''}> Select all</label></div></div>
+  <div class="bd2">${L.length?L.map(r=>`<label class="rw"><input type="checkbox" data-id="${esc(r.id)}" ${sel.has(r.id)?'checked':''}><div><b>#${esc(r.no)}</b> · ${esc(r.client.name||'No name')}<div class="m">${dmy(r.date)} · ${esc(r.work||'')}${r.client.gst?' · GSTIN '+esc(r.client.gst):''}</div></div><b>${inr0(r.C.grand)}</b></label>`).join(''):'<div class="empty" style="margin:12px 0">No saved bills in these dates. Pick other dates above.</div>'}</div>
+  <div class="ft3"><div class="tots"><span><b>${S2.length}</b> selected</span><span>Taxable <b>${inr0(T.tx)}</b></span><span>GST <b>${inr0(T.g)}</b></span><span>Total <b>${inr0(T.t)}</b></span></div>
+   <div class="g2"><label class="f" style="margin:0">Auditor name<input id="auN" value="${esc(st.audName||'')}" placeholder="Auditor"></label><label class="f" style="margin:0">Auditor WhatsApp number<input id="auW" inputmode="tel" value="${esc(st.audNo||'')}" placeholder="10-digit mobile"></label></div>
+   <div class="prog" id="auP" hidden><i></i></div><p class="hint" id="auMsg" style="margin:0">You get one PDF (a sales register page, then every selected bill) and a CSV register for the auditor's software.</p>
+   <div class="row" style="justify-content:flex-end"><button class="btn" id="auX">Close</button><button class="btn" id="auDl" ${pack?'':'hidden'}>Save files</button><button class="btn wa" id="auGo" ${S2.length?'':'disabled'}>${WAI}${pack?'Send on WhatsApp':'Prepare and send on WhatsApp'}</button></div></div></div>`;
+  $('#arBtn').onclick=e=>{e.stopPropagation();datePicker($('#arBtn'),AR,r=>{AR=r;sel.clear();delete w.dataset.touched;pack=null;draw()})};
+  $('#arAll').onchange=e=>{w.dataset.touched=1;sel=new Set(e.target.checked?L.map(r=>r.id):[]);pack=null;draw()};
+  w.querySelectorAll('[data-id]').forEach(c=>c.onchange=()=>{w.dataset.touched=1;c.checked?sel.add(c.dataset.id):sel.delete(c.dataset.id);pack=null;draw()});
+  ['auN','auW'].forEach(id=>$('#'+id).oninput=e=>{S.biz.set[id==='auN'?'audName':'audNo']=e.target.value;changed('biz')});
+  $('#auX').onclick=()=>w.remove();
+  $('#auDl').onclick=async()=>{if(!pack)return;await saveFile(pack.name,pack.blob);await saveFile(pack.name.replace(/\.pdf$/,'.csv'),pack.csv)};
+  $('#auGo').onclick=async()=>{const list=listIn().filter(r=>sel.has(r.id));if(!list.length)return;const b=$('#auGo');
+   if(!pack){b.disabled=true;$('#auP').hidden=false;$('#auMsg').textContent='Preparing bills…';try{const{blob,T}=await buildAuditPack(list,AR,f=>{$('#auP i').style.width=Math.round(f*100)+'%';$('#auMsg').textContent=`Preparing page ${Math.round(f*100)}%…`});
+     pack={blob,csv:audCsv(list),T,n:list.length,name:safeName(`Bills ${AR.label} ${S.biz.bank.acname||'Lalitha'}`)+'.pdf'}}catch(e){toast('Could not prepare the PDF. Check the connection and try again.');b.disabled=false;$('#auP').hidden=true;return}}
+   const T=pack.T,msg=`Hello${S.biz.set.audName?' '+S.biz.set.audName:''},\n\nBills from ${S.biz.bank.acname||'Lalitha Event Decors'} for ${AR.label}${AR.from?` (${dmy(AR.from)} to ${dmy(AR.to)})`:''}:\n${pack.n} bills\nTaxable value: ₹ ${fmt(T.tx)}\nCGST: ₹ ${fmt(T.cg)}\nSGST: ₹ ${fmt(T.sg)}\nIGST: ₹ ${fmt(T.ig)}\nTotal: ₹ ${fmt(T.tot)}\n\nPDF and register attached.`;
+   const files=[new File([pack.blob],pack.name,{type:'application/pdf'}),new File([pack.csv],pack.name.replace(/\.pdf$/,'.csv'),{type:'text/csv'})];let can=false;try{can=!INCLAUDE&&navigator.canShare&&navigator.canShare({files})}catch(e){}
+   if(can){try{await navigator.share({files,text:msg})}catch(e){if(e&&e.name!=='AbortError')toast('Sharing did not finish')}draw();return}
+   let d=digits(S.biz.set.audNo).replace(/^0+/,'');if(d.length===10)d='91'+d;if(!INCLAUDE)await saveFile(pack.name,pack.blob);
+   draw();$('#auMsg').innerHTML=`Files are ready. ${INCLAUDE?'Press <b>Save files</b>, then ':'The PDF is saved; '}open the chat below and attach it with 📎 → Document. WhatsApp links can carry text but not files.`;
+   const a=document.createElement('a');a.className='btn wa';a.href='https://wa.me/'+(d.length>=11?d:'')+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';a.innerHTML=WAI+'Open WhatsApp chat with '+esc(S.biz.set.audName||'auditor');$('#auGo').replaceWith(a)};};
+ draw();w.addEventListener('click',e=>{if(e.target===w)w.remove()})}
+$('#audBtn').onclick=openAuditor;
+
+/* ---------- version and updates ---------- */
+const APP_VERSION='2.1.0';
+
+const vnum=v=>String(v||'0').split('.').map(n=>parseInt(n)||0);
+const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
+let UPSHOWN='';
+async function checkUpdate(manual){if(INCLAUDE){if(manual){toast('Reloading the newest version…');setTimeout(()=>location.reload(),600)}return}
+ try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+  if(newer(j.version,APP_VERSION)){if(UPSHOWN===j.version&&!manual)return;UPSHOWN=j.version;showUpdate(j)}else if(manual)toast(`You have the latest version (${APP_VERSION})`)}catch(e){if(manual)toast('Could not check for updates. Check the connection.')}}
+function showUpdate(j){$$('.upd').forEach(x=>x.remove());const d=document.createElement('div');d.className='upd';d.setAttribute('role','alertdialog');
+ d.innerHTML=`<h4>Update available: version ${esc(j.version)}</h4><p class="hint" style="margin:0">You have ${APP_VERSION}. Your bills are safe; updating takes a second.</p>${(j.notes||[]).length?`<ul>${j.notes.slice(0,5).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<div class="row" style="justify-content:flex-end"><button class="btn" data-u="later">Later</button><button class="btn p" data-u="now">Update now</button></div>`;
+ document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;if(b.dataset.u==='now'){ls.set('lb.draft',S.inv);const u=new URL(location.href);u.searchParams.set('v',j.version);location.replace(u.toString())}else d.remove()}}
+$('#chkUp').onclick=()=>checkUpdate(true);
+function splash(){const s=$('#splash');$('#spLogo').src=logoSrc()||LOGO;$('#spVer').textContent='Version '+APP_VERSION;if(noMo()){s.remove();return}setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.remove(),600)},2300)}
 
 /* ---------- routing ---------- */
 let PAGE='home';
@@ -1130,7 +1300,8 @@ S.inv=normInv(S.inv);
 if(!ls.get('lb.draft'))$('#note').textContent='Sample bill copied from your photo: edit anything on the left.';
 $('#billH').textContent=INVS.some(x=>x.id===S.inv.id)?'Bill '+S.inv.no:'New bill';
 setStatus(false);fill();route();
-if(INCLAUDE)initRemote();else if(fbCfg()){if(!ls.get('lb.skip'))showGate('Checking your sign-in…');initFirebase()}
+if(INCLAUDE)initRemote();else if(fbCfg()){showGate('Checking your sign-in…');initFirebase()}
+splash();if(!INCLAUDE){setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()})}
 renderAcct();
 setTimeout(()=>LIBS.forEach(s=>loadJs(s).catch(()=>{})),2500);
 }
