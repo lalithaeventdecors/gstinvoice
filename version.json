@@ -1,9 +1,7 @@
 {
-  "version": "2.2.4",
+  "version": "2.2.5",
   "notes": [
-    "Phone layout redone: smaller text and buttons, smoother taps",
-    "Bills on phones show as cards, with filters tucked behind a Filters button",
-    "Design opens on its settings (not the invoice view) when you switch pages",
-    "In Layout, tap a part of the invoice to open its settings, or drag to move it"
+    "Fixed: the New button at the bottom on phones stopped responding after a message (like \"Bill saved\") had appeared",
+    "New bill now always opens a fresh bill and scrolls to the top"
   ]
 }

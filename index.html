@@ -101,7 +101,7 @@ body[data-page=bill] #pg-work,body[data-page=design] #pg-work{display:grid}
 .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @media(max-width:900px){.bar{position:static}.st span{display:none}body[data-page=bill] .vt,body[data-page=design] .vt{display:flex}}
-@media(max-width:600px){.ver{display:none}.nav{display:none}.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--mut);text-decoration:none;padding:4px 0;border-radius:10px}.bnav a svg{width:22px;height:22px}.bnav a[aria-current=page]{color:var(--red)}.bnav .bnew{color:#fff;background:var(--red);margin:0 4px}.mfoot{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 10px calc(84px + env(safe-area-inset-bottom));font-size:12.5px;color:var(--mut)}body{padding-bottom:0}.btn.wa span{display:none}.bar{padding:8px 10px;gap:6px 8px}.nav a{padding:0 9px;font-size:13.5px}.nav a svg{display:none}.bar .lg{height:28px}.eo .btn{padding:0 11px}}
+@media(max-width:600px){.ver{display:none}.nav{display:none}.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}.bnav a,.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;color:var(--mut);text-decoration:none;padding:4px 0;border-radius:10px;border:0;background:none;font-family:var(--fS);cursor:pointer;-webkit-appearance:none;appearance:none}.bnav a svg,.bnav button svg{width:22px;height:22px;pointer-events:none}.bnav a[aria-current=page]{color:var(--red)}.bnav .bnew{color:#fff;background:var(--red);margin:0 4px}.mfoot{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 10px calc(84px + env(safe-area-inset-bottom));font-size:12.5px;color:var(--mut)}body{padding-bottom:0}.btn.wa span{display:none}.bar{padding:8px 10px;gap:6px 8px}.nav a{padding:0 9px;font-size:13.5px}.nav a svg{display:none}.bar .lg{height:28px}.eo .btn{padding:0 11px}}
 </style>
 <header class="bar">
   <span class="mt2">Lalitha Billing</span>
@@ -111,7 +111,7 @@ body[data-page=bill] #pg-work,body[data-page=design] #pg-work{display:grid}
     <a href="#design" data-nav="design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.5-1.6 0-1.1-.9-1.4-.9-2.4 0-.9.8-1.5 1.7-1.5H17a4 4 0 004-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>Design</a>
     <a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Settings</a>
   </nav>
-  <button class="ver" id="verBtn" title="Check for updates"><b>v2.2.4</b><span>Check for updates</span></button>
+  <button class="ver" id="verBtn" title="Check for updates"><b>v2.2.5</b><span>Check for updates</span></button>
   <span class="st" id="st"><i></i><span>Saving in this browser</span></span>
   <button class="acct" id="acct" hidden></button>
   <div class="vt" role="group" aria-label="View"><button data-v="edit">Edit</button><button data-v="prev">Invoice</button></div>
@@ -696,7 +696,7 @@ a,button,label,select{touch-action:manipulation}
  .ck{font-size:13.5px;min-height:36px}
  .rbtn{min-height:40px;font-size:13px}
  .bar{padding:6px 10px;gap:6px}.mt2{font-size:15px}.acct{min-height:34px;font-size:12.5px}.acct .ai{width:26px;height:26px;font-size:12px}.vt button{min-height:34px;padding:0 11px;font-size:13px}.eo .btn{min-height:36px}
- .bnav a{font-size:10.5px;transition:color .2s,transform .15s}.bnav a:active{transform:scale(.94)}.bnav a svg{width:20px;height:20px}
+ .bnav a,.bnav button{font-size:10.5px;transition:color .2s,transform .15s}.bnav a:active,.bnav button:active{transform:scale(.94)}.bnav a svg,.bnav button svg{width:20px;height:20px}
  .subbar{padding:10px 12px;gap:8px}.subbar .tx{font-size:13px;flex-basis:100%}
  .dlg{padding:16px;border-radius:16px}.dlg h3{font-size:16px}
  .tools button,.tools label{min-height:52px;font-size:11px}
@@ -716,12 +716,12 @@ a,button,label,select{touch-action:manipulation}
 }
 #printArea{display:none}
 @media print{@page{size:A4;margin:0}body>*{display:none!important}body>#printArea{display:block!important}#printArea .sh{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:page}html,body{background:#fff!important;margin:0}}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,0);background:#2a1d17;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:60;max-width:90vw;transition:opacity .3s,transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.toast.hide{opacity:0;transform:translate(-50%,12px)}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:22px;transform:translate(-50%,0);background:#2a1d17;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:60;max-width:90vw;transition:opacity .3s,transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.hide{opacity:0;transform:translate(-50%,12px);visibility:hidden}
 </style>
 <div id="gate" hidden><i class="blob b1"></i><i class="blob b2"></i><div class="gbox"><div class="glogo"><img id="gLogo" alt="Lalitha Event Decors"></div><h1>Lalitha Billing</h1><p>Sign in to keep your bills, settings and designs the same on every phone and computer.</p><button class="gbtn" id="gIn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button><button class="glink" id="gOut" hidden>Sign out and use another account</button><p class="gsm" id="gMsg"></p></div></div>
-<nav class="bnav" aria-label="Main"><a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#bills" data-nav="bills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Bills</a><a href="#bill" data-new="1" class="bnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>New</a><a href="#design" data-nav="design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/></svg>Design</a><a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</a></nav>
-<footer class="mfoot"><span>Lalitha Billing · version 2.2.4</span><button class="btn sm" id="verBtn2">Check for updates</button></footer>
+<nav class="bnav" aria-label="Main"><a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#bills" data-nav="bills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Bills</a><button type="button" class="bnew" id="bnNew" aria-label="New bill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>New</button><a href="#design" data-nav="design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/></svg>Design</a><a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</a></nav>
+<footer class="mfoot"><span>Lalitha Billing · version 2.2.5</span><button class="btn sm" id="verBtn2">Check for updates</button></footer>
 <div id="ov"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8a4c"/><stop offset="1" stop-color="#5fd394"/></linearGradient></defs></svg>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -1266,8 +1266,14 @@ $('#btb').addEventListener('click',async e=>{const b=e.target.closest('button');
  else if(b.dataset.d){const r=INVS.find(x=>x.id===b.dataset.d);S.inv=normInv({...clone(r),id:uid(),no:nextNo(),date:today(),eventDate:'',adv:'',status:'draft',submittedAt:0,submittedBy:''});dirty=true;fill();$('#billH').textContent='New bill (copy)';location.hash='bill';toast('Copied as a new bill')}
  else if(b.dataset.x){const r=INVS.find(x=>x.id===b.dataset.x);if(await ask(`Delete bill ${r.no} for ${r.client?.name||'this customer'}? This can't be undone.`,'Delete'))delInv(r.id)}});
 async function openBill(id){const r=INVS.find(x=>x.id===id);if(!r)return;if(dirty&&S.inv.id!==id&&!(await ask('Open this bill? Changes to the bill you were editing are not saved yet.','Open anyway')))return;S.inv=normInv(clone(r));dirty=false;fill();$('#billH').textContent='Bill '+r.no;location.hash='bill'}
-async function newBill(){if(dirty&&!(await ask('Start a new bill? The current one has unsaved changes.','Start new')))return false;const st=S.biz.set;S.inv={id:uid(),no:nextNo(),date:today(),eventDate:'',work:'',client:{name:'',mobile:'',addr:'',gst:''},extra:[],items:[blankItem()],tax:st.tax,rate:st.rate,round:!!st.round,incl:!!st.incl,adv:'',words:'',theme:st.theme,hand:st.hand==='1'||st.hand===true,colors:{},signed:!!st.signDefault,status:'draft'};dirty=false;$('#note').textContent='';$('#billH').textContent='New bill';fill();document.body.dataset.v='edit';return true}
-document.addEventListener('click',async e=>{const a=e.target.closest('[data-new]');if(!a)return;e.preventDefault();if(await newBill())location.hash='bill'});
+async function newBill(){if(dirty&&!(await ask('Start a new bill? The current one has unsaved changes.','Start new')))return false;const st=S.biz.set;S.inv={id:uid(),no:nextNo(),date:today(),eventDate:'',work:'',client:{name:'',mobile:'',addr:'',gst:''},extra:[],items:[blankItem()],tax:st.tax,rate:st.rate,round:!!st.round,incl:!!st.incl,adv:'',words:'',theme:st.theme,hand:st.hand==='1'||st.hand===true,colors:{},signed:!!st.signDefault,status:'draft'};dirty=false;try{$('#note').textContent='';$('#billH').textContent='New bill';fill()}catch(err){console.error(err)}document.body.dataset.v='edit';return true}
+let starting=false;
+async function startNew(){if(starting)return;starting=true;closePicker();try{const ok=await newBill();if(!ok)return;ls.set('lb.draft',S.inv);
+  if(location.hash!=='#bill')location.hash='bill';else route();
+  window.scrollTo(0,0);const ed=$('.ed');if(ed)ed.scrollTop=0;toast('New bill '+(S.inv.no||''))}
+ catch(err){console.error(err);try{S.inv=freshInv();dirty=false;fill()}catch(e2){}location.hash='bill'}finally{starting=false}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-new]');if(!a)return;e.preventDefault();startNew()});
+$('#bnNew').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();startNew()});
 
 /* ---------- settings ---------- */
 $('#wipe').onclick=async()=>{if(!INVS.length)return toast('There are no saved bills');if(!(await ask(`Delete all ${INVS.length} saved bills? Download a backup first if you may need them. This can't be undone.`,'Delete all')))return;const ids=INVS.map(x=>x.id);INVS=[];ls.set('lb.invs',INVS);if(REMOTE)for(const id of ids)try{await iCol().doc(id).delete()}catch(e){}renderSettings();toast('All bills deleted')};
@@ -1294,7 +1300,7 @@ $('#bSub').onclick=submitBill;$('#bEdit').onclick=editBill;
 /* ---------- fonts ---------- */
 function applyFonts(){const s=S.biz.set,r=document.documentElement.style;r.setProperty('--fH',fontCss(s.fH));r.setProperty('--fS',fontCss(s.fS));r.setProperty('--fB',fontCss(s.fB))}
 function renderFonts(){const s=S.biz.set,c=$('#fontSel');if(!c)return;const sel=(l,k)=>`<label class="f">${l}<select data-k="biz.set.${k}">${FONTS.map(f=>`<option ${s[k]===f?'selected':''} style="font-family:${fontCss(f)}">${f}</option>`).join('')}</select></label>`;
- if(!c.dataset.done||document.activeElement.closest('#fontSel')==null){c.innerHTML=sel('Headings','fH')+sel('Sub headings','fS')+sel('Body text','fB');c.dataset.done=1}
+ if(!c.dataset.done||!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#fontSel'))){c.innerHTML=sel('Headings','fH')+sel('Sub headings','fS')+sel('Body text','fB');c.dataset.done=1}
  $('#fontPrev').innerHTML=`<span style="font-family:${fontCss(s.fH)};font-size:18px;font-weight:700;color:var(--ink)">Heading · Tax Invoice</span><br><span style="font-family:${fontCss(s.fS)};font-weight:600;color:var(--ink)">Sub heading · Billing Address</span><br><span style="font-family:${fontCss(s.fB)}">Body text · Supply of floral backdrop and lighting, ₹ 60,000.00</span>`;applyFonts()}
 
 /* ---------- team access ---------- */
@@ -1350,7 +1356,7 @@ function openAuditor(){let AR=mkRange('lastMonth'),sel=new Set(),pack=null;const
 $('#audBtn').onclick=openAuditor;
 
 /* ---------- version and updates ---------- */
-const APP_VERSION='2.2.4';
+const APP_VERSION='2.2.5';
 
 const vnum=v=>String(v||'0').split('.').map(n=>parseInt(n)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
