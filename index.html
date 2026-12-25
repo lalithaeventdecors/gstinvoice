@@ -227,6 +227,7 @@ body[data-page=bill] #pg-work,body[data-page=design] #pg-work{display:grid}
       <div class="mini" id="mini"></div>
     </div>
   </section>
+  <section class="card rise" id="evCard" hidden></section>
   <div class="ph"><h2>Overview</h2><button class="rbtn" id="perBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span></span><i>▾</i></button></div>
   <div class="kpis" id="kpis"></div>
   <div class="grid2">
@@ -609,6 +610,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .dlg p{margin:0 0 16px}
 .dlg .row{justify-content:flex-end}
 #spc{width:100%;aspect-ratio:3/1;background:#fff;border:1.5px solid var(--bd);border-radius:12px;touch-action:none;cursor:crosshair;display:block;background-image:linear-gradient(transparent calc(78% - 1px),#d9cfc4 calc(78% - 1px),#d9cfc4 78%,transparent 78%)}
+#evCard{margin:14px 0 18px;border-top:4px solid #0f6b6b;padding:16px}#evCard h3{margin:0 0 4px}.evi{border-top:1px solid var(--bd);padding:12px 0;display:grid;gap:6px}.evi p,.evi ul{margin:0}.evi ul{padding-left:18px}.evh{display:flex;justify-content:space-between;gap:12px;font-size:17px}.evb{margin-left:4px}.bnav a{position:relative}.bnav .evb{position:absolute;top:0;left:54%;margin:0}
 #splash{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#d0101a,#7d0007 75%);color:#fff;transition:opacity .5s ease,visibility .5s}
 #splash.out{opacity:0;visibility:hidden}
 .spx{text-align:center;display:grid;justify-items:center;gap:6px}
@@ -1132,7 +1134,7 @@ async function initFirebase(){const cfg=fbCfg();if(!cfg||INCLAUDE)return;
   AUTH.onAuthStateChanged(async u=>{USER=u;if(u){UID=u.uid;MODE='fb';showGate('Checking your access…');
    try{const s=await aDoc().get();ACCESS=s.exists?clone(s.data()):{emails:[]};if(!s.exists&&isOwner())await aDoc().set({emails:[],updatedBy:myEmail(),updatedAt:Date.now()});}
    catch(e){if(e&&e.code==='permission-denied'){noAccess();renderAcct();return}}
-   hideGate();try{await connected()}catch(e){if(e&&e.code==='permission-denied'){noAccess();return}setStatus(false);toast('Could not reach the shared bills. Working offline for now.')}
+   hideGate();try{await connected();evWatch()}catch(e){if(e&&e.code==='permission-denied'){noAccess();return}setStatus(false);toast('Could not reach the shared bills. Working offline for now.')}
    try{UNSUB.push(aDoc().onSnapshot(s=>{ACCESS=s.exists?clone(s.data()):{emails:[]};if(PAGE==='settings')renderTeam()},e=>{if(e&&e.code==='permission-denied')noAccess()}))}catch(e){}}
   else{UNSUB.forEach(f=>{try{f()}catch(e){}});UNSUB=[];MODE='local';REMOTE=false;setStatus(false);showGate()}renderAcct()})
  }catch(e){if(!$('#gate').hidden)showGate('Could not reach Google. Check the internet connection and reload.');else toast('Google sign-in could not start. Check the internet connection.')}}
@@ -1143,6 +1145,36 @@ function renderAcct(){const b=$('#acct');if(INCLAUDE||!fbCfg()){b.hidden=true;re
 $('#acct').onclick=()=>USER?signOut():signIn();
 $('#gIn').onclick=signIn;
 $('#gOut').onclick=async()=>{await AUTH.signOut();wipeLocal();showGate()};
+/* ---------- from Lalitha Events: bills wait here until the owner approves ---------- */
+let EVI={},evErr='',evBusy=false;
+const evRef=id=>FS.collection('eventsInbox').doc(id);
+function evWatch(){if(MODE!=='fb'||!isOwner())return;try{UNSUB.push(FS.collection('eventsInbox').onSnapshot(s=>{EVI=Object.fromEntries(s.docs.map(d=>[d.id,clone(d.data())]));evErr='';renderEv()},e=>{evErr=e&&e.code||'error';renderEv()}))}catch(e){}}
+function renderEv(){const c=$('#evCard');if(!c)return;const L=Object.entries(EVI).filter(([,d])=>d.status==='pending').sort((a,b)=>(a[1].sentAt||'')<(b[1].sentAt||'')?1:-1);
+ $$('[data-nav=home]').forEach(a=>{let b=a.querySelector('.evb');if(!L.length){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='evb pill due';a.appendChild(b)}b.textContent=L.length});
+ c.hidden=!L.length;if(!L.length){c.innerHTML='';return}
+ c.innerHTML=`<h3>From Lalitha Events <span class="pill due">${L.length} waiting</span></h3><p class="m">Nothing here is counted in your totals until you approve it.</p>`+L.map(([id,d])=>{const x=d.data,old=d.applied&&d.applied.data,had=new Set(((old&&old.payments)||[]).map(p=>p.id+'|'+p.amount)),iv=d.applied&&INVS.find(i=>i.id===d.applied.recordId),lock=iv&&iv.status==='final';
+  return `<div class="evi" data-ev="${esc(id)}"><div class="evh"><b>${esc(x.customer.name||'No name')}</b><b>${inr0(x.bill.total)}</b></div><p class="m">${esc([x.work,x.eventDate&&'Event '+dmy(x.eventDate),x.customer.mobile,x.customer.gst&&'GST '+x.customer.gst].filter(Boolean).join(' · '))}</p>
+  <p>${d.op==='delete'?`<b>Asks to remove</b> ${iv?'bill '+esc(iv.no):'this bill'}${lock?'. It is already submitted, so only the amount received will be cleared.':'.'}`:d.applied?`<b>Update to bill ${esc(iv?iv.no:d.applied.no||'')}</b>${lock?'. Submitted already, so only the amount received will change.':''}`:'<b>New draft bill</b>'}</p>
+  ${d.op==='delete'?'':`<p>GST ${esc(x.bill.tax==='none'?'not charged':x.bill.rate+'% '+(x.bill.incl?'included':'extra'))}. Received <b>${inr0(x.received)}</b>${old?` (was ${inr0(old.received)})`:''}</p><ul>${(x.payments||[]).map(p=>`<li>${dmy(p.date)} · ${esc(String(p.mode||'').toUpperCase())}${p.ref?' · '+esc(p.ref):''}${p.bank?' · '+esc(p.bank):''} · <b>${inr0(p.amount)}</b>${had.has(p.id+'|'+p.amount)?'':' <span class="pill ok">New</span>'}</li>`).join('')}</ul>`}
+  <div class="row"><button class="btn" data-evn="${esc(id)}">Reject</button><button class="btn p" data-evy="${esc(id)}">Approve</button></div></div>`}).join('')}
+/* the bill as it should be after approval. A submitted bill keeps its items, tax and total */
+function evBill(d,cur,no){const x=d.data,old=d.applied&&d.applied.data,adv=x.received?String(x.received):'';
+ if(cur&&cur.status==='final')return {...cur,adv:d.op==='delete'?'':adv};
+ const v=cur?normInv(clone(cur)):{...freshInv(),no,id:''};v.client={...v.client,name:x.customer.name,mobile:x.customer.mobile,addr:x.customer.addr||v.client.addr,gst:x.customer.gst||v.client.gst};v.work=x.work;v.eventDate=x.eventDate;v.adv=adv;v.fromEvents=true;
+ if(!cur||!old||JSON.stringify(old.bill)!==JSON.stringify(x.bill)){v.tax=x.bill.tax;v.rate=String(x.bill.rate);v.incl=!!x.bill.incl;v.items=[{...blankItem(),p:'Event decoration - '+x.work,amt:String(x.bill.amount)}]}
+ v.status='draft';return v}
+async function evDecide(id,ok,reason){if(evBusy)return;const seen=EVI[id];if(!seen)return;const rid=(seen.applied&&seen.applied.recordId)||'evt-'+seen.eventId;
+ if(ok&&dirty&&S.inv.id===rid)return toast('Save or close this bill first. It has changes that are not saved.');
+ evBusy=true;try{const msg=await FS.runTransaction(async t=>{const s=await t.get(evRef(id));if(!s.exists)throw{say:'This item is no longer here.'};const d=clone(s.data());
+  if(d.rev!==seen.rev||d.status!=='pending')throw{say:'This item just changed. Please check it again.'};const done={status:ok?'approved':'rejected',reason:reason||'',decidedBy:myEmail(),decidedAt:new Date().toISOString()};
+  if(!ok){t.update(evRef(id),done);return 'Rejected'}
+  const ref=iCol().doc(rid),b=await t.get(ref),cur=b.exists?clone(b.data().inv||null):null;
+  if(d.op==='delete'){if(cur){if(cur.status==='final')t.set(ref,{inv:recOf(evBill(d,cur))});else t.delete(ref)}t.update(evRef(id),{...done,applied:null});return 'Removed'}
+  const v=evBill(d,cur,nextNo());v.id=rid;t.set(ref,{inv:recOf(v)});t.update(evRef(id),{...done,applied:{recordId:rid,no:v.no||'',data:d.data}});return `Bill ${v.no} ${cur?'updated':'added as a draft'}`});toast(msg)}
+ catch(e){console.error(e);toast(e&&e.say?e.say:'Not saved. Check your internet and try again.')}evBusy=false}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-evy],[data-evn]');if(!b)return;if(b.dataset.evy){b.disabled=true;await evDecide(b.dataset.evy,true);b.disabled=false;return}
+ const box=b.closest('.evi');if(!box.querySelector('.evr')){b.closest('.row').insertAdjacentHTML('beforebegin','<label class="f evr">Reason<input autocomplete="off"></label>');box.querySelector('.evr input').focus();b.textContent='Reject with this reason';return}
+ const r=box.querySelector('.evr input').value.trim();if(!r)return toast('Please type a reason');evDecide(b.dataset.evn,false,r)});
 const RULES=`rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -1356,7 +1388,7 @@ function openAuditor(){let AR=mkRange('lastMonth'),sel=new Set(),pack=null;const
 $('#audBtn').onclick=openAuditor;
 
 /* ---------- version and updates ---------- */
-const APP_VERSION='2.2.5';
+const APP_VERSION='2.3.0';
 
 const vnum=v=>String(v||'0').split('.').map(n=>parseInt(n)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};

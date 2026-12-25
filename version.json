@@ -1,7 +1,6 @@
 {
-  "version": "2.2.5",
+  "version": "2.3.0",
   "notes": [
-    "Fixed: the New button at the bottom on phones stopped responding after a message (like \"Bill saved\") had appeared",
-    "New bill now always opens a fresh bill and scrolls to the top"
+    "New: bills from the Lalitha Events app wait on Home until you approve them"
   ]
 }
